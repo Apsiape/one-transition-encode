@@ -1,0 +1,65 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{booktabs,array,enumitem,microtype,xcolor}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,margin=1.5em]{caption}
+\captionsetup{labelsep=period}
+\setlength{\textfloatsep}{18pt plus 4pt minus 2pt}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdftitle={What one pressure-type curve can encode},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\supp}{\operatorname{supp}}
+\definecolor{sea}{HTML}{086861}
+\definecolor{rust}{HTML}{AD411C}
+\setlist{leftmargin=*,topsep=4pt,itemsep=3pt,parsep=0pt}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\setlength{\emergencystretch}{1.5em}
+\title{\vspace{-2.5em}What one pressure-type curve can encode\\[.3em]\small Convex profiles, separation in ordered histories and spin correlations on graphs}
+\author{\begin{tabular}{@{}c@{\qquad}c@{}}Seth Douglas & Nidhal Mghirbi\\[-1pt]\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252} & \small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118}\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
+\date{\normalsize December 2026\vspace{-.9em}}
+\begin{document}
+\maketitle
+\begin{abstract}
+What can successive magnifications of one computable convex curve reveal beyond a power law? At a computable point with a computable tangent, we divide the excess above the tangent by its value at the current scale. Within fixed power bounds, the possible sets of limiting profiles are exactly the nonempty compact sets that are invariant under changes of scale, internally chain transitive and effectively closed relative to the halting problem. Subtracting a chord on logarithmic axes reveals finer corrections. We can prescribe any admissible system of these corrections independently of the chosen limit-computable exponent in the interior of the range. On one curve, asking whether uncountably many heights in a given interval yield recurring triangular waves encodes every arithmetical decision. For ordered histories with monotone updates and extreme resets, persistent distant correlations at a bias where the laws converge force a two-sided separation of means. For spin correlations on graphs we classify return powers and realize the full change of scale on planar combs. Each application to lattice pressure requires unproved estimates uniform over local interactions. A separate transfer to a noisy history assumes transport, restart and decorrelation estimates for the modified program.
+\end{abstract}
+\begin{center}\small
+The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work. The authors take responsibility for every claim (see \hyperref[method]{How this work was done}).
+\par Archive and programs: \href{https://doi.org/10.5281/zenodo.25143431}{doi:10.5281/zenodo.25143431}. Theorems A--G were first deposited there on 13~December~2026.
+\end{center}
+\noindent{\small\textit{Keywords}\quad Critical exponents, computability, scaling limits, pressure, spin dynamics\par
+\noindent\textit{2020 MSC}\quad 82B27, 03D78, 37B20, 60K35, 82C22\par}
+{\small
+\let\contentskip\addvspace
+\renewcommand{\addvspace}[1]{\contentskip{.43em plus 1pt}}
+\tableofcontents}
+\clearpage
+\input{introduction}
+\input{profiles}
+\input{questions}
+\input{location}
+\input{spins}
+\input{strings}
+\input{lattices}
+\input{consequences}
+\input{boundary}
+\appendix
+\input{reproduction}
+\input{references}
+\end{document}

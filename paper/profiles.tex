@@ -1,0 +1,133 @@
+\section{Constructing a convex curve from its limiting shapes}\label{proof}
+Two obstacles arise even before we impose convexity. Neighbouring observations overlap, and the desired limit set need not contain a single computable point. We first construct a computable sequence that respects the overlap asymptotically. We then convert it into the price of a spacing.
+
+\subsection{Necessity and effective approximation}\label{schedule}
+
+Work in real functions on the line with metric
+\[
+ d(l,m)=\sum_{j\ge1}2^{-j}\min(1,\|l-m\|_{[-j,j]}).
+\]
+Use \(l(t)=\log_2 P(2^{-t})\) for ordinary shapes. Finite readings in the converses about functions mean a uniform computable continuous name on compact intervals, including a means of approximating the entire function there. An observation given only on expanding windows may be extended continuously, for instance by constant continuation from the ends. For convex functions, values at two exterior points on each side bound the slopes on an interior compact interval by secants. This or a supplied Lipschitz bound turns computable point evaluations into uniform approximations. Take the ambient compact space for \(X\) to be the functions through zero with secant slopes in \([-b,-a]\), without requiring convexity after exponentiation. For \(B\) one may use all anchored 1-Lipschitz functions. For the image \(JB\) one can use anchored 2-Lipschitz functions. In each case rational polygonal pieces with admissible slopes, extended by allowed linear pieces, give computable finite nets of any requested accuracy. For example sample on a fine rational grid on a large compact interval and round the slopes to a rational net fine enough that their integrated error is small. The tail of the metric costs at most \(2^{-j}\). Violations of convexity or of the oscillation bound are witnessed by strict tests on rational points. A compact computable image, such as \(JB\), has an effective cover test by pulling a proposed cover back to the domain. Indeed an open cover of a space with effective finite nets can be recognized by finding a finite subfamily covering some net with more slack than the mesh. For a closed subspace include the enumerated open complement in that search. Thus the relative and ambient negative descriptions agree. For \(J^{-1}\) one may also recover \(u(1)\) to \(1/n\) by \(-Ju(n)/n\).
+
+Let \(A_z\) be either observation in these coordinates. On compact intervals its future is asymptotically a translate of the present with the appropriate normalization. For the first measurement this is exact. For \eqref{eq1} put \(z'=z+s z^{1/3}\). Then
+\[
+ Y_{z'}(v)=\frac{w(z)}{w(z')}
+ \big[Y_z(s+\rho v)-Y_z(s)-v\{Y_z(s+\rho)-Y_z(s)\}\big],
+ \qquad \rho=(z'/z)^{1/3}.
+\]
+The ratio of weights and \(\rho\) tend to one uniformly for bounded \(s\). Equicontinuity along the tail follows from relative compactness. Use time \(z\) for Theorem~A and \(\tfrac32 z^{2/3}\) for Theorem~B. A bounded time increment \(s\) in the latter parametrization gives \(z'=z+(s+o(1))z^{1/3}\). This proves the assertion also for reverse time.
+
+Compactness gives a nonempty compact cluster set. The shift calculation gives invariance in both time directions. To see the chain condition, take arbitrarily late visits near the first and then the second point with time separation \(D\) arbitrarily large. Break that portion into \(\lfloor D\rfloor\) equal steps. The step lengths tend to one. Replace the observations at the division points by nearby points of the cluster set, including the two prescribed endpoints. Distance to that set tends to zero by precompactness. Continuity on compact sets and the preceding calculation give the required chains.
+
+A basic open ball of radius \(r\) about a computable test function can be excluded if for some integer \(N\) no rational \(z>N\) has \(d(A_z,\mathrm{centre})<r\). For each \(N\) this last question is decidable by \(0'\). Enumerate such balls. Continuity in \(z\) suffices to test rational times. The uniform test uses the computable centring data of Section~\ref{intro} to subtract the tangent before taking logarithms. A merely limit-computable subtraction need not give a semidecidable hit. Precompactness ensures that every point outside the cluster set is covered. For the pure powers take the inverse image under \(q\mapsto y^q\). This proves the negative-description upper bounds. The ordinary exponent, when regular variation holds, is the limit of the computable dyadic log ratios, rounded to decreasing error. Here a strict inequality between computable reals can be recognized by refining rational error intervals until they separate. Simulating the tests for all candidate rational times in parallel makes a hit enumerable. A name relative to \(0'\) will only be used to specify the target.
+
+\begin{lem}[Scheduling]\label{lem:schedule} In the ambient slope space for \(X_{a,b}\) or \(B\) there is an ordinary computable sequence of rational polygonal functions \(U_i\) with cluster set exactly a given admissible \(K\) and
+\begin{equation}\label{eq4}
+                        d(T_1U_i,U_{i+1})\longrightarrow0,
+\end{equation}
+where \(T\) here denotes the appropriate normalized translation. The algorithm may prepare a finite instruction for each entry, at an accuracy specified in advance for each successive finite group of entries, with errors tending to zero. The entry and instruction at position \(i\) are available in polynomial time in \(i+1\). Instructions can include approximations of a computable transform of the entry on a fixed compact interval. There is no bound here on how soon a requested precision first appears.
+\end{lem}
+
+\begin{proof}We address two difficulties. The set \(K\) may contain no computable point, and the search for a new approximation may last arbitrarily long.
+
+\emph{Approximating the set.} Cover the ambient compactum at level \(n\) by finitely many closed balls of radius \(2^{-n}\) from a net. For each ball the assertion that its intersection with \(K\) is nonempty has form \(\forall j\,\exists k\,R(j,k)\) with \(R\) computable, uniformly. Indeed emptiness has a finite open subcover test relative to \(0'\), which is existential over oracle transcripts with finitely many positive halting witnesses and finitely many universal nonhalting tests. The same holds for finite intersections of the balls.
+
+Take the finitely branching tree of intersections through successive covers. A node of depth \(n\) records one ball from each of levels 1 through \(n\). Issue its last ball centre once, as soon as \emph{both} finite requirements below are met.
+
+\begin{enumerate}
+\item For this node and every ancestor, the witnesses \(k\) in its intersection test with \(K\) have been found for all \(j\le n\).
+\item Some point in the computable dense list lies at distance strictly less than \(2^{-i}+2^{-n}\) from each selected centre at level \(i\le n\).
+\end{enumerate}
+
+Dovetail these searches. Each path containing a point of \(K\) gives arbitrarily fine approximations to it. If an intersection misses \(K\), some fixed test has no witness, so all sufficiently deep descendants fail. From any convergent subsequence of issued centres extract a diagonal subsequence of increasing depth with fixed successive ancestors. Every such ancestor meets \(K\). The witness of condition 2 is within \(2^{1-n}\) of the issued centre. Hence the limit lies in every fixed ancestor ball, whose radii tend to zero. It belongs to \(K\). This is the compact jump/cluster principle in constructive form.
+
+\emph{Joining successive points.} For \(V_i,V_{i+1}\) find the largest \(m\le i\) for which a positive-length loop from \(V_i\) to itself and a path from \(V_i\) to \(V_{i+1}\) exist using only \(V_m,\ldots,V_{i+1}\), with step errors less than \(1/m\). Start indexing at 1. Use finite graph search, computing distances to within \(1/(10m)\) and admitting edges only if the upper estimate passes. Use a default loop and step if needed. For any fixed \(m\), a sufficiently long prefix of this tail contains a sufficiently fine net of \(K\) by compactness. Both endpoints approach \(K\). Approximate chains in \(K\) with error \(1/(4m)\) by this net, using uniform continuity of time one. Eventually the test passes. Thus \(m\to\infty\). All intermediate points approach \(K\), and the endpoints still visit its entirety.
+
+\emph{Controlling the running time.} Compute each next finite loop and path package in the background, including any finite instructions for its vertices to accuracy \(1/i\) at package \(i\). Repeat the \emph{current loop} until the next package is ready, then finish the loop, traverse the current path, and enter the new loop. Always traverse each loop at least once. Run one step of the background generator per output position, using a fixed allowed polygon during the initial finite wait. Share path endpoints to avoid a spurious identity step. Thus every package finishes, and at position \(n\) all stored text has polynomial size in \(n+1\). Simulating the first \(n+1\) outputs, even by repeatedly scanning the stored text, costs polynomial time. The background generator searches for the next package independently of the scheduler. This proves \eqref{eq4} and the timing assertion. The precision is indexed by the package, with no deadline for reaching it. In particular the construction does not promise \(n\) bits of precision at output \(n\).\end{proof}
+
+\subsection{Supporting lines and the spacing clock}\label{dual}
+
+Put \(p_-=1/(b-1)\), \(p_+=1/(a-1)\). Write the cost bounds as
+\begin{equation}\label{eq5}
+ \lambda^{-p_+}\le f(\lambda d)/f(d)\le\lambda^{-p_-}\quad(\lambda\ge1).
+\end{equation}
+For now include all \(d>0\). On normalized functions \(P\) in the slope-bounded ambient space put
+\[
+             E P(d)=\sup_{y>0}\{y-dP(y)\}.
+\]
+The supremum is positive and attained. On compact \(d\)-intervals the maximizing \(y\)'s stay in effective compact subintervals of \((0,\infty)\), uniformly by the two power bounds at zero and infinity. This makes \(E\) continuous and computable in local coordinates. Replacing \(y\) by \(\lambda^{-p_-}y\) in \(EP(\lambda d)\) gives the upper bound in \eqref{eq5} since \(\lambda P(\lambda^{-p_-}y)\ge\lambda^{-p_-}P(y)\). Using \(p_+\) gives the lower bound. For convex \(P\),
+\begin{equation}\label{eq6}
+                              \mathcal D EP=P.
+\end{equation}
+Indeed every term is at most \(P(x)\). Take \(d\) reciprocal to a supporting slope at \(x\), positive by the lower dilation bound. The supremum in \(EP(d)\) is then attained at \(x\). This is supporting-line duality in spacing coordinates.
+
+Conversely \eqref{eq2} obeys the dilation bounds of \(X\) by substituting \(d=\lambda^{-1/p_\pm}d'\) for the two inequalities. It is convex as a supremum of affine functions. If \(f(R)=x\), then
+\begin{equation}\label{eq7}
+ c\,x/R\le\mathcal D f(x)\le x/R,\qquad c=(1-2^{-p_-})/2.
+\end{equation}
+Use \(2R\) for the lower bound. Only \(R<d\le R/c\) need be considered. This also proves continuity of \(\mathcal D\) under local convergence for costs uniformly normalized within positive bounds. Rounding an optimal large spacing to the nearest integer, or even integer, costs \(o(x/R)\) by \eqref{eq5}. No differentiability of the cost and no uniqueness of an optimizer are required.
+
+Apply \eqref{eq4} to \(K\subset X\), and now write \(P_i\) for the positive profiles represented by those polygonal log functions. They need not be convex at finite stages. Put \(G_i=EP_i\), \(\ell_i=-1-\log_2P_i(1/2)\in[a-1,b-1]\). Direct substitution gives
+\[
+                 E(T_1 P_i)(d)=2G_i(2^{\ell_i}d).
+\]
+Thus \(G_{i+1}(d)\) and \(2G_i(2^{\ell_i}d)\) have ratio tending to one locally uniformly. This nonconstant change of clock is important.
+
+Set \(r_0=0,\ r_{i+1}=r_i+\ell_i\), reindexing from zero. Build \(-\log_2 f(2^r)\) starting at zero by appending on \([r_i,r_{i+1}]\) the increments
+\[
+                 -\log_2[G_i(2^{r-r_i})/G_i(1)] .
+\]
+One may use rational polygonal increments with all slopes in \([p_-,p_+]\) and uniform error tending to zero. To obtain them approximate values on a mesh much more accurately than the mesh size, clip the secant slopes to the allowed interval, and integrate from zero. This uses the finite instructions of Section~\ref{schedule}. Here \(\ell_i\) is rational. Continue to negative \(r\) by an allowed rational straight slope.
+
+For \(d_i=2^{r_i}\), \(x_i=f(d_i)/G_i(1)\), one has
+\[
+ f(d_i d)/x_i=G_i(d)(1+o(1)),\qquad x_{i+1}/x_i\longrightarrow 1/2.
+\]
+The first equivalence holds on every compact positive interval, since it crosses a bounded number of joins, each with vanishing normalized error by the displayed identity. It holds on the left too by running the same comparison backwards. The second follows at the right endpoint. Along any subsequence \(P_i\to P\in K\), \eqref{eq6}--\eqref{eq7} now give
+\[
+              \mathcal D f(x_i y)/(x_i/d_i)\longrightarrow P(y).
+\]
+These endpoint observations recover all of \(K\). Between them any scale has a subsequence with \(x/x_i\) converging in \([1/2,1]\), giving just a normalized dilation of a member of \(K\). Invariance excludes any new point. This proves Theorem~A for the whole set of profiles.
+
+To evaluate the log cost at \(r=\log_2 d\) only \(O(1+r)\) packages or parts of packages are needed, with polynomial total bit length by the scheduler. Sums of the stored rationals have bit length at most the sum of their bit lengths up to a polynomial factor. A rational approximation of \(r\) with error tending to zero suffices even at a join by the global Lipschitz bound. Elementary logarithms and exponentials here need only polynomially many bits and operations by range reduction and their convergent series. For a required integer output one can floor a rational relative approximation with error \(o(1)\) when the target count diverges. There is no undecidable exact tie test. For arbitrary fixed positive input and requested precision, monotone bracketing finds a compact interval containing the profitable band in \eqref{eq7}. A rational mesh with the power bounds then computes the supremum, including uniform approximations on compact input intervals. For discrete spacings include zero as a limiting payoff and cut off the tail by \(x/d\).
+
+\subsection{Which powers can recur?}\label{powers}
+
+A nonempty closed \(D\subset[a,b]\) with the stated negative description is a cluster set of a computable sequence by the first part of Section~\ref{schedule}. The scalar version uses rational meshes. Choose rational \(p_i\in[p_-,p_+]\) clustering exactly on \(\{1/(q-1):q\in D\}\). Use log-cost slopes \(p_i\) on consecutive intervals of lengths tending to infinity. Compute each next symbol in the background, extending the current constant run until it is ready, with minimum run length \(i+1\). The same polynomial bound applies.
+
+Centres far from joins yield pure costs, and hence pure profiles with the specified powers. At a bounded log distance from a join, any limit of normalized costs consists of two pure pieces. If their slopes differ, their transforms have different logarithmic powers at the two ends by \eqref{eq7}, so cannot be a pure power on the whole half-line. If equal, that slope already belongs to the limiting set. For \(D=\varnothing\) alternate the two distinct slopes on unit log intervals forever. Every normalized limiting cost retains that pattern up to translation. If \(\mathcal D f(x)=A x^q\) identically, then \emph{every} spacing must satisfy \(f(d)=E(\mathcal D f)(d)\). At each \(x\) the maximizing spacing exists, and differentiability forces its reciprocal to be \(Aq x^{q-1}\), which traverses all positive numbers. Hence the cost itself would be a pure power. This rules out a hidden pure profile after taking the envelope.
+
+A singleton set of \emph{all} profiles \(y^q\) is admissible for limit-computable \(q\). More directly, feed any computable convergent sequence of clipped slopes to the preceding construction. Convergence of local slopes gives regular variation, even at joins. This proves the assertion for single exponents, including endpoints.
+
+\subsection{Prescribing the correction independently}\label{inverse}
+
+Use Lemma~\ref{lem:schedule} on \(K\subset B\). Concatenate the increments \(U_i(t)\), \(0\le t\le1\), starting at value zero, to obtain a 1-Lipschitz path \(A\) on the positive half-line. Its increments \(A(s+\cdot)-A(s)\) have cluster set exactly \(K\). At integer starts this follows from \eqref{eq4} by adding errors over finitely many neighbouring pieces in either direction. At other starts take a subsequence of fractional parts and use invariance. The path itself need not be bounded. Only its limiting increments must satisfy the oscillation restriction.
+
+We prescribe the \emph{inverse} log cost,
+\[
+ f(2^{R(z)})=2^{-z},\qquad R(0)=0.
+\]
+Write \(\alpha=q-1\). Fix rational interior bounds containing \(\alpha\) and strictly inside \((a-1,b-1)\). Choose a computable rational sequence converging to \(\alpha\) there. Use at step \(n\) its last complete value generated in \(n\) computation steps, with an interior default. Average these last values through \(n\) to obtain \(l_n\to\alpha\) with \(|l_{n+1}-l_n|=O(1/(n+1))\). Thus \(|l_{n+j}-l_n|=O((|j|+1)/n)\) for \(|j|\le n/2\).
+
+Put \(U(t)=\tfrac32 t^{2/3}\). For integers \(n\) sufficiently large use the increments
+\begin{equation}\label{eq8}
+ R(n+1)-R(n)=l_n-n^\gamma[A(U(n+1))-A(U(n))]+\epsilon_n, \quad
+                                      |\epsilon_n|\le n^{-2}.
+\end{equation}
+Use rational approximations with this accuracy, interpolate linearly, and clip increments to \([a-1,b-1]\). At small \(n\) use any interior values. Clipping eventually does nothing since the second term is \(O(n^{\gamma-1/3})\). The construction is computable in polynomial time in \(n+1\) by Section~\ref{schedule}, rational root bisection and the Lipschitz bound. All slopes tend to \(\alpha\). Inversion gives \eqref{eq5} and the same polynomial evaluation bound as before, by searching the \(O(1+\log d)\) segments. No rate of convergence to \(\alpha\) is needed.
+
+On bounded \(v\)-intervals, summing \eqref{eq8} gives uniformly
+\begin{equation}\label{eq9}
+ R(z+hv)-R(z)=l_{\lfloor z\rfloor}hv
+ - w[A(U(z)+v)-A(U(z))]+o(w).
+\end{equation}
+Indeed the linear drift error is \(O((h+1)^2/z)\), \(U(z+hv)-U(z)=v+O(h/z)\), and replacing \(n^\gamma\) by \(w\) costs \(O(w(h+1)/z)\) times a bounded total variation of the sampled path there. Fractional endpoint errors for the path are \(O(w/h)\). The arithmetic errors sum to \(o(1)\). The same estimates apply on the left.
+
+With \(p=1/\alpha\), the normalized cost at \(d=2^{R(z)}\) tends locally uniformly to \(v^{-p}\) in the spacing ratio \(v\), because the inverse log slopes converge. Equations \eqref{eq2} and \eqref{eq7} give
+\begin{equation}\label{eq10}
+ \mathcal D f(2^{-z})=(L_p+o(1))\,2^{-z-R(z)},\qquad
+ L_p=p(p+1)^{-1-1/p}.
+\end{equation}
+The unique maximizing ratio in the limit is \((p+1)^{1/p}\), by differentiation of \((1-v^{-p})/v\). In particular the response is regularly varying with index \(q\). Substituting \eqref{eq9} into \eqref{eq1} gives \(J\) applied to the increments of \(A\) at \(U(z)\), up to \(o(1)\). The clock \(U\) covers a half-line. This proves \eqref{eq3}. A fixed shift in \(z\) changes \(R(z)\) by a constant plus \(o(1)\), so fixed horizontal and vertical scale factors do not affect \eqref{eq3}. In Theorem~A a fixed horizontal rescaling just translates the full orbit in \(z\). A vertical rescaling cancels in the ratio.
+
+\paragraph{Transport of the correction.} If \(\log_2 H(2^{-z})=d_0+d_1z+d_2L(z)+o(1)\), its \eqref{eq1} limits are \(d_2JK\). For \(\gamma=1/6\) the remainder can be just \(O(1)\). This also works for observables indexed only at integer \(z\) using linear interpolation of the log readings. For the constructed \(L\), the one-step nonaffinity tends to zero by \eqref{eq8}--\eqref{eq10}, while successive \(U(n)\)'s have mesh tending to zero. These two facts justify interpolation and the absence of missed shapes.

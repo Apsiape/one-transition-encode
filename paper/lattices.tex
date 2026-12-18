@@ -1,0 +1,277 @@
+\section{Conditional transfer to lattice pressures}\label{lattice}
+A spacing price gives a convex function by \eqref{eq2}. Does any finite-range lattice interaction have that response? We prove a sufficient criterion. We do not construct an interaction meeting it. The distinction matters because an absolute error in a pressure can be much larger than the entire signal after subtraction of the tangent.
+
+Section~\ref{budget} is a variational calculation independent of any lattice. Section~\ref{ginputs} states the unproved inputs as inequalities for the chosen interaction. Theorem~G then gives three separate implications. The estimates include uniformity under perturbations and, in the ground case, validity after changing the clock. Neither follows from the earlier constructions by citation alone.
+
+\subsection{How much can one defect cost?}\label{budget}
+
+Why should a microscopic error allowance remain finite when there are infinitely many checks? The following sharp statement isolates the point. Partition a countable set of spacings into groups \(I_k\), with \(d>0\), gains \(t_d\) and costs \(c_d>0\). For nonnegative real densities \(w_d\) of finite support with \(\sum d w_d\le1\), a shared defect \(e\ge0\) and penalty \(M\ge0\), allow the return
+\begin{equation}\label{eq11}
+       \sum_d t_d w_d-\sum_k\Big(\sum_{d\in I_k}c_dw_d-e\Big)_+-Me.
+\end{equation}
+The least upper bound is the infimum of \(P\ge0\) satisfying \emph{both}
+\begin{equation}\label{eq12}
+ P\ge\sup_d(t_d-c_d)/d,\qquad
+ \sum_k\sup_{d\in I_k}\frac{(t_d-Pd)_+}{c_d}\le M.
+\end{equation}
+Use zero for an empty group. To prove sufficiency, retain the fraction \(\lambda_k\) equal to the corresponding supremum in the sum. It is at most one. Each paid positive part is at least \(\lambda_k\) times its argument. The remaining defect coefficient is nonpositive and every spacing gives at most \(Pd\). For necessity use \(e=0\) and a single spacing for the first bound. If the second fails, choose finitely many groups and one positive witness per group whose ratios sum to more than \(M\). Put \(w_d=e/c_d\) there, normalizing \(e\) so \(\sum d w_d=1\). Every group charge vanishes and the return exceeds \(P\). The sufficient half passes to summable nonnegative counts by the same inequality. The necessity is sharp for the relaxation. A given implementation may prohibit some of these witnesses.
+
+For example, many groups at comparable almost-free returns can make the required penalty unbounded. For \(N\) distinct \(d\)'s between \(R\) and \(2R\), each its own group with gain and cost both 1, the clean value is zero and the threshold is \(N\). Small absolute errors per scale alone would prove too much.
+
+\begin{prop}[Transfer through a shared defect]\label{discount} Suppose the following statements hold for small positive drive \(t\).
+
+\begin{itemize}
+\item Clean constant spacings in a mesh of relative gaps tending to zero are available, with returns \((t-c_d+o(f(d)))/d\) as \(d\to\infty\). On this mesh \(c_d\sim C f(d)\), where \(C>0\).
+\item All spacings have \(c_d\asymp f(d)\) and \(c_d\ge(C-o(1))f(d)\) at large \(d\). A bounded interval of short integer spacings may have different, strictly positive, fully charged prices. The scale groups are consecutive ranges with endpoints increasing at least geometrically.
+\item There is an upper bound by discounted returns, namely \(\sum_d w_d(t-\lambda_{k(d)}c_d+r_d)\) for \emph{every} choice \(0\le\lambda_k\le1,\ \sum_k\lambda_k\le M\), for one fixed sufficiently large \(M\). Short prices keep fraction 1. Here \(\sum d w_d\le1\), and \(|r_d|\le\epsilon(1+d)^{-m}\) for \(m>p_++1\), \(\epsilon\) sufficiently small. A uniform \(o(f(d))\) change of prices preserving the comparisons and an additive \(o(t/R)\) outside the sum are harmless, where \(C f(R)=t\).
+\end{itemize}
+
+Then the maximal excess is
+\begin{equation}\label{eq13}
+                 (1+o(1))\, C\,\mathcal D f(t/C).
+\end{equation}
+The constants may vary continuously with the scan as long as all comparisons hold uniformly, with positive finite limiting \(C\).\end{prop}
+
+\begin{proof}Indeed full-price single-spacing optimization with either residual sign is \eqref{eq13} by \eqref{eq5}--\eqref{eq7}. For sufficiently small \(d/R\) the cost dominates \(2t\), after paying the residual. For sufficiently large \(d/R\) the return is at most \(t/d\) after paying it. On the remaining compact band the comparison is uniform and the clean mesh suffices for the lower estimate. To check the discount constraint, take \(P\) equal to the positive upper full-price supremum with \(t_d=t+|r_d|\), so \(P\ge c' t/R\). In \eqref{eq12} charge at most
+\[
+ \sup_{d\in I_k,\,d\le R/c'}\frac{t}{c_d}
+       +\sup_{d\in I_k}\frac{|r_d|}{c_d}
+\]
+per long group, truncating the total fraction at one. The residual terms are summable by the lower growth bound on prices. Groups below \(R\) cost at most a constant times \((\sup I_k/R)^{p_-}\) apiece. The rest up to \(R/c'\) meet only a bounded number of groups, counting straddlers once. This gives a fixed budget using only coarse constants. It proves \eqref{eq13} without assuming any limiting slope. If the same upper bound holds at \(t\le0\) without an outside error, summable fractions just above the residual-to-price ratios bound the return by zero. The empty choice \(w=0\) attains zero whenever it is available at that return.
+\end{proof}
+If \(t=sx+O(x^2)\), \(s>0\), then \(t/C\) may be replaced asymptotically by a fixed multiple of \(x\) by the dilation bounds. For \(b<2\) a \(C^2\) background contributes only \(O(x^2)=o(\mathcal D f(x))\) after tangent subtraction. For \(a>2\) the ground application below assumes an exactly affine background. This distinction matters.
+
+For the relaxation \eqref{eq11}, once the full-price bound holds, a proposed penalty works precisely when the fractions in \eqref{eq12} fit that budget.
+
+\subsection{Three conditional applications and their hypotheses}\label{ginputs}
+
+Here are sufficient inequalities stated directly for functions of the local tables. They allow us to ask whether a proposed interaction works without adopting any particular coding of its configurations. In particular the upper bounds must be justified for \emph{all} competitors. Showing that the desired periodic configurations exist would give only the lower bounds.
+
+\paragraph{Common data (H0, assumed in each case).}
+Fix one cost \(f\) constructed in Section~\ref{proof}, including the path of Section~\ref{tests} when required. Normalize \(f(1)=1\). Write \(D=\mathcal D f\). Choose one of the three rows below. A table \(U\) lists a finite collection of local terms on specified finite subsets of \(\Z^m\), one representative of each interaction used, with all translates included. A classical term is a real function of the symbols in its support. A quantum term is a Hermitian matrix on the tensor product over that support. The local alphabet or Hilbert space dimension is finite and fixed. Let \(H_\Lambda(U,g)\) be the sum inside a cube \(\Lambda\) of the translates wholly contained in it, using terms \(U^0+gU^1\) in the affine cases. Set \(H_\Lambda(U)=H_\Lambda(U,0)\). In the field case let \(S\) be a fixed one-site sign taking values \(\pm1\). Use the following pressures, with free boundaries and the limit in cube side taken before the limit in scale.
+\[
+\begin{aligned}
+ \mathcal P_{\rm Q}(\beta,g)&=\lim_\Lambda |\Lambda|^{-1}
+             \ln\operatorname{Tr}\exp[-\beta H_\Lambda(U,g)],\\
+ \mathcal P_{\rm I}(\beta,h)&=\lim_\Lambda |\Lambda|^{-1}
+             \ln\sum_{\omega}\exp\left[-\beta H_\Lambda(U)(\omega)
+                          +h\sum_{i\in\Lambda}S(\omega_i)\right],\\
+ \mathcal P_{\rm R}(g)&=\lim_\Lambda -|\Lambda|^{-1}
+             \min_{\omega}H_\Lambda(U,g)(\omega).
+\end{aligned}
+\]
+Here \(\omega\) ranges over all classical configurations in the cube and \(h\) is dimensionless. The letters Q, I and R distinguish the quantum, isotherm and rectangle cases.
+
+For the chosen cost, \emph{assume} such data exist with a rational table \(U_0\) (rational real and imaginary parts), radius \(r>0\) and a rational compact scan interval. Use the maximum of the local operator norms over supports and affine coefficients, or of the absolute entries classically. The same data and estimates below must work for every \(U\) with \(\|U-U_0\|<r\) in the indicated space. In particular there is one radius before any choice of scale. Constants in bounds are uniform there, all positive leading coefficients are bounded above and away from zero, and limiting errors are uniform. For each table assume an interior crossing \(c=c(U)\), bounded away from the interval endpoints, with a common neighbourhood on which the indicated estimates hold. The interval to its left is the specified inactive side. All fixed controls and the sign are computable. A table in the ball need not be computable.
+\begin{description}[style=multiline,leftmargin=2.8em]
+\item[Q] \(m=6\). Vary all Hermitian terms independently on the fixed supports, including their off-diagonal entries. Scan \(\beta\) at fixed \(g\), or \(g\) at fixed \(\beta>0\). The hypotheses apply separately to each scan claimed.
+\item[I] \(m=6\). Vary all classical entries subject only to invariance of each term under a fixed simultaneous spin involution reversing \(S\). Locate \(c\) by varying \(\beta\) at \(h=0\). The profile is measured by varying \(h\) at \(\beta=c\).
+\item[R] \(m\) is finite. Vary all entries of both coefficients of the onsite and oriented nearest-neighbour terms. Scan \(g\).
+\end{description}
+For Q and I use \(a=1+24/67,\ b=1+4/11\). For R take any rational \(2<a<b<8/3\). These ranges specify the costs to which the respective assumptions would have to apply.
+
+\paragraph{Thermal estimates (H1, unproved for Q and I).}
+For Q write \(P(y)\) for its pressure along the selected scan. For I first take \(P(y)=\mathcal P_{\rm I}(y,0)\). In both cases assume
+\[
+ P(y)=B(y)\quad (y\le c),\qquad
+ P(c+x)=B(c+x)+E(x),\quad t=sx+O(x^2),\quad s>0
+\]
+for small \(x>0\). Here \(B\) is a background with bounded continuous derivatives through order two on the inactive interval and across the crossing. The scalar \(t=t(x,U)\) is the drive in the following estimates for \(E\). It is positive for small \(x>0\). Nothing about differentiability of the excess is assumed.
+
+\begin{enumerate}[label=\textup{(T\arabic*)}]
+\item The allowed trial spacings are all sufficiently large positive integers for Q and all sufficiently large even integers for I. There are prices \(c_d\) for all integers \(d\ge1\), constants \(u,v,C>0\) and errors \(\eta_d\ge0\) tending to zero such that
+\[
+ u f(d)\le c_d\le v f(d),\quad c_d\ge(C-\eta_d)f(d),\quad
+ c_d\le(C+\eta_d)f(d)\ \text{on trials}.
+\]
+Here \(C=C(U)\) is the same for all large trials. Allow dependence of the prices on \(x\) with the same bounds. A coefficient varying continuously at \(x=0\) can equivalently be handled by an additional uniform \(o_{x\downarrow0}(1)\) in these last two comparisons.
+\item At each trial spacing one has the lower estimate
+\[
+ E(x)\ \ge\ \frac{t-c_d-\eta_d f(d)}{d}-Kx^2
+\]
+with a common \(K\ge0\).
+\item Partition \(d\ge d_0\) into consecutive groups \(I_k=[D_k,D_{k+1})\cap\Z\), \(D_1=d_0\), \(D_{k+1}/D_k\ge\rho>1\). Write \(a_d=\epsilon(1+d)^{-m_0}\) with \(m_0>p_++1\), \(0<\epsilon\le u/4\). Assume
+\[
+\begin{split}
+ E(x)\ \le\ Kx^2+\sup_{w,e}\bigg\{&
+ \sum_{d\ge1}(t+a_d)w_d-\sum_{d<d_0}c_dw_d\\
+ &-\sum_{k\ge1}\Big(\sum_{d\in I_k}c_dw_d-e\Big)_+-M e\bigg\}.
+\end{split}
+\]
+The supremum allows \emph{all} \(e,w_d\ge0\) with \(\sum d w_d\le1\). A spacing density \(w_d\) represents the number of gaps of length \(d\) per unit length. The variable \(e\) is a single loss allowance shared by every group, after absorbing any constant multiplying a failure density. It is paid for once. In particular this estimate includes control of every residual from reducing the microscopic pressure to spacings.
+\item With \(\kappa=(1-2^{-p_-})/4\), assume the penalty coefficient satisfies
+\[
+ M\ \ge\ \frac{C/u}{1-\rho^{-p_-}}+2+
+       \left\lceil\log_\rho(1/\kappa)\right\rceil+
+       \frac{\epsilon}{u}\sum_{d\ge1}d^{p_+-m_0}.
+\]
+One may use the uniform upper bound on \(C\) here. This is a sufficient finite threshold. We do not derive such a penalty from an interaction.
+\end{enumerate}
+
+\paragraph{Field estimates (H2, additionally assumed for I).}
+Apply (T1)--(T4) a second time, now to
+\[
+ E(x)=\mathcal P_{\rm I}(c,x)-\mathcal P_{\rm I}(c,0),\qquad
+ x=|h|,\qquad t=s_{\rm I}x+O(x^2),\quad s_{\rm I}>0.
+\]
+Use the same \(f\) and even trials. The constants may differ. Evenness gives the other field sign. This assumes that the favourable trials attain the linear gain and that the upper estimate covers both signs and arbitrary nonperiodic competitors, including the error in their response to the field. Spin reversal alone gives neither estimate. H1 at zero field is needed separately for locating the temperature.
+
+\paragraph{Rectangle and clock estimates (H3, assumed for R).}
+Define \(H(s)\) for real \(s>0\) parametrically by
+\[
+                   s=\sqrt{d f(d)},\qquad H(s)=\sqrt{d/f(d)} .
+\]
+Assume that the ground pressure equals an affine function \(B(g)\) on the inactive interval and that, for \(x=g-c>0\) small, it satisfies
+\[
+ Q[\mathcal P_{\rm R}(g)-B(g)]
+   =\sup_{s\in\mathbb N,\ s\ge1}
+       \left\{\frac{t}{s h(s)}-\frac{b_0(g)}{h(s)^2}\right\},
+ \qquad t=t'x .
+\]
+Here \(Q,t'>0\), \(b_0(g)\) is positive affine with bounded slope, and the positive integer height at width \(s\) satisfies \(h(s)/H(s)\to c_0>0\), with bounded heights on each finite set of widths. The function \(b_0\), the sequence \(h\) and the constants \(Q,t^{\prime},c_0\) are fixed for a given table. In particular we assume the maximum formula including its upper bound against \emph{every} competing state for the new height sequence. The rectangle and masking construction of \cite[Theorems A--C]{stable} motivates this hypothesis for the original clocks. We have no proof that replacing that clock by the one for an arbitrary \(f\) preserves the formula or an open radius.
+
+\paragraph{Status of the hypotheses.}
+H0 fixes the allowed variations and the order of quantifiers. In Q and I the missing step is an estimate uniform in gap length for the actual pressure, with a common price on large trials. In R the missing step is enforcement of the new height function throughout the ball. The cost algorithm alone proves none of these facts.
+
+\clearpage
+\subsection{The conditional theorem and thermal proof}\label{thermalproof}
+\begin{mainthm}[Conditional transfer to lattice pressures]\label{physical}
+Fix one cost \(f\) and take the common data H0 of Section~\ref{ginputs}. Assume the following additional estimates for the chosen application.
+\begin{enumerate}
+\item H1 for the quantum thermal or affine scan Q.
+\item H1 and H2 for the classical isotherm I.
+\item H3 for the classical ground scan R.
+\end{enumerate}
+In Q and R centre each table at its own crossing. In I centre the field at zero at that table's crossing inverse temperature. The excess above the tangent has the ordinary profile set of \(D\). For a cost of Theorem~B it also has the same interior power \(q\) and the same set \(JK\) for the chosen weight. For the cost of Theorem~C all tests and successive-limit answers agree throughout that ball. At \(U_0\) the finite-box schedule in Section~\ref{boxes} suffices without another limit in the array.
+\end{mainthm}
+
+The theorem does not assert existence of the data in any row. Realizing \emph{every} prescribed set would require these inputs for each cost separately. In particular the radius may depend on the cost. The result concerns translation-invariant changes on the specified supports. It implies nothing about arbitrary spatial disorder.
+
+\begin{proof}[Proof for Q and I under their stated hypotheses]
+First check that the budget in (T4) suffices. Set \(C f(R)=t\). For the upper estimate let \(P_0=\sup_{d\ge1}(t+a_d-c_d)/d\). Taking a trial at \(2R+O(1)\) gives \(P_0\ge\kappa t/R\) for small \(t\) by \eqref{eq5}. Since \(a_d\le c_d/4\), a profitable spacing has \(d\) at least a fixed multiple of \(R\). At the other end the return is at most \(t/d\). On compact bands in \(d/R\) the residual is \(o(t)\). The lower price bound there gives \(P_0\le C D(t/C)+o(t/R)\), and rounding the optimizer of \(D\) to a trial gives the matching lower estimate in (T2).
+
+To use \eqref{eq12}, the fraction required for each group is at most one. Its residual contribution is bounded by \(\sup_{I_k} a_d/c_d\), summable with the last bound of (T4) since \(f(d)\ge d^{-p_+}\). The drive contributes only for \(d\le R/\kappa\). Groups ending at or below \(R\) cost at most \((C/u)(D_{k+1}/R)^{p_-}\) each. Sum backwards geometrically. One straddling group and the groups starting between \(R\) and \(R/\kappa\) cost at most the remaining integer allowance in (T4). The short prices are paid in full. Thus the supremum in (T3) is at most \(P_0\), as in Proposition~\ref{discount}. This proves
+\[
+             E(x)=C D(t/C)+o(t/R)+O(x^2).
+\]
+The inequalities are used before optimizing the densities. A bound on the energy of one optimal periodic trial would leave the upper estimate open.
+
+By dilation \(D(x)\gtrsim x^b\) near zero, with \(b<2\), and \(D(x)=O(x^a)=o(x)\). The approximation to the drive changes the leading term by a relative \(o(1)\). The background therefore supplies the tangent and its quadratic remainder is negligible. For I the field tangent vanishes by evenness and the bound \(o(x)\). For both thermal scans and the field scan the centred excess satisfies
+\begin{equation}\label{eq16}
+                  F(x)\sim C D(sx/C),
+\end{equation}
+using \(s_{\rm I}\) for the field. This argument applies only under the corresponding H0--H2 assumptions.
+
+A fixed multiplier cancels in the ordinary ratio, and a fixed change of argument translates the log scale. The relative error tends to zero uniformly on each moving compact observation window since all its arguments tend to zero. In Theorem~B a bounded fixed shift changes the log response by a constant plus \(o(1)\) by regular variation. The chord subtraction kills that constant, even at weight one. In particular the ordered readings \eqref{eq10a} change by \(o(1)\) on the whole stream. The interval and wave tests agree by equality of the full limit sets. The column tests agree by the eventual margin, and the error vanishes in each innermost limit. These are statements about answers for each table, including noncomputable tables. The computability upper bounds use the rational representative only.
+\end{proof}
+
+\paragraph{Slope consequences under the same thermal assumptions.}
+In the regular case both one-sided slopes of the excess are equivalent to \(qF(x)/x\). Bound them by secants from \((1\pm\epsilon)x\), send \(x\) to zero and then \(\epsilon\) to zero. The linear term in the log slope cancels in \eqref{eq1}. Under H0, H1 and H2 this gives the isotherm exponent \(\delta=1/(q-1)\) and the same \(JK\) for the field derivative. The symmetric second difference divided by \(x^2\) diverges at the crossing for Q under H0 and H1. No pointwise specific-heat law follows.
+
+\paragraph{What the arithmetic checks leave open.}
+For a proposed quantum drive \(t_0=\beta(1+g)+\ln((1+e^{-4\beta})/2)\), the signs at \(g=0\), \(\beta=1/2,1\) are respectively negative and positive. Also \(\partial_\beta t_0=1+g-4/(1+e^{4\beta})>0\) there and throughout that interval for small \(|g|\), while \(\partial_g t_0=\beta\). A sufficiently small \(C^2\) change would preserve a simple crossing. This says nothing about whether a quantum trace over strongly coupled copies admits H1.
+
+Similarly one can check the size of a proposed output count without a microscopic model. Take \(A_k=3^{\sum_{i=0}^{k-1}(C_0+i)}\) for an integer \(C_0>0\), and any integer volumes \(V_k=A_k^{2+2\log_3 2+o(1)}\). For \(10A_k\le d<10A_{k+1}\) put
+\[
+ n_k(d)=\lfloor V_k\chi(d)\widetilde f(d)\rfloor,\qquad
+ \chi(d)=1\ \text{or, for the signed proposal, }\
+ \chi(d)=\begin{cases}1&d\text{ even},\\3&d\text{ odd}.\end{cases}
+\]
+Use a rational relative approximation \(\widetilde f/f\to1\) as in Section~\ref{proof}. Since \(\log A_{k+1}/\log A_k\to1\) and
+\[
+ 1+2\log_3 2<11/4\le p_-\le p_+\le67/24<2+2\log_3 2,
+\]
+the counts diverge uniformly and are \(o(A_k)\). Thus rounding costs a vanishing fraction. What remains unproved is that local rules enforce the counts with one shared loss per group, give a common limiting unit price, and leave a summable residual after perturbation. In I, control of signed edits and of derivatives for the modified rules is also missing. No earlier citation is being used to supply these estimates.
+
+
+\paragraph{Uniform magnetization needs another hypothesis.}
+Even H0--H2 for I describe the field scan only at the crossing. To infer symmetry breaking just above it in inverse temperature, one needs information on the optimizing states. Here is a sufficient additional condition, \emph{unproved} for a lattice model. At \(y=c+x\), \(x>0\), write \(R\) for the scale of the zero-field drive \(t\) in H1. Suppose the zero-field excess above \(B(y)\) is the supremum of returns \(J_\omega\) of configurations \(\omega\) with gap densities \(w_d\ge0\), \(\sum d w_d\le1\), obeying
+\[
+       J_\omega\le \sum_d(t-u_1 f(d))w_d+Kx^2,\qquad u_1>0 .
+\]
+Let \(\rho_\omega=\sum_d w_d\). Assume each competitor has a signed copy with the same zero-field return, and the small positive field excess above \(B(y)\) is the supremum of
+\(J_\omega+h m_\omega+O(h^2)\) with a uniform remainder. Assume \(|m_\omega|\le L\rho_\omega\) and that among arbitrarily near optimizers there are favourable copies with \(m_\omega\ge l\rho_\omega\), for constants \(0<l\le L\) independent of \(x\). This last condition is where control of the signs on successive layers would enter. For \(y<c\) assume the same representation and upper bound with \(t\le0\) and no \(Kx^2\) term. Here the zero-field excess is zero by H1.
+
+Under these extra assumptions the right field derivative is of order \(1/R\) for \(x>0\). Indeed a sufficiently near optimizer has \(J_\omega\gtrsim t/R\) by H1 and \(x^2=o(t/R)\), so \(\rho_\omega\gtrsim1/R\). Choose \(\alpha_0>0\) small enough that \(u_1 f(d)\ge 2t\) for \(d<\alpha_0 R\), using \eqref{eq5}. Longer gaps have total density at most \(1/(\alpha_0 R)\). The loss of at least \(t\) on each shorter gap bounds their total density by the same order. The upper derivative bound follows by testing competitors within \(h^2\) of the field supremum, which approach the zero-field optimum as \(h\downarrow0\) for fixed \(x\). For the lower bound take favourable copies within \(h^2\) of the zero-field supremum. Below the crossing, near optimizers have vanishing density at each fixed gap and hence vanishing total density by the length bound. At the crossing the derivative vanishes by H2 and \eqref{eq16}. Thus the additional conditions would give continuous onset of the uniform component. They say nothing about staggered order or uniqueness.
+
+\paragraph{A halting exponent for the envelope.}
+For the thermal range put \(p=11/4+\tfrac18\sum_{i\in H}4^{-i-1}\), with \(H\) the diagonal halting set indexed from zero. Use increasing computable slopes \(p_j\to p\) from the finite enumerations on successive dyadic spacing intervals. This is a singleton case of Theorem~A. The remaining base-four tail after a place is at most a third of its weight, giving both reductions between \(p\) and \(H\). The accumulated deficit \(\sum_{i<j}(p-p_i)\) diverges, since a finite bound would give \(p-p_j\le C'/j\) and make \(p\) computable. Hence \(d^pf(d)\to\infty\). At \(f(d)=x\) one has \(d x^{1/p}\to\infty\), so \eqref{eq7} gives \(D(x)/x^{1+1/p}\to0\). The corresponding temperature or field conclusion, including suppression of the slope amplitude by convex secants, requires \eqref{eq16} under the respective thermal assumptions. This amplitude statement uses the chosen monotone approximation.
+
+\paragraph{What weaker estimates would give.}
+If a separate comparison supplied only \(F(x)\asymp D(\alpha x)\) for fixed \(\alpha>0\) at a retuned centre, bounded log errors would still preserve the logarithmic exponent and the growing-weight correction in Theorem~B. That comparison alone would give neither ordinary ratio convergence nor \eqref{eq16}.
+
+\subsection{Conditional ground pressure, lengths and times}\label{ground}
+\begin{proof}[Proof for R under H0 and H3]
+For \(2<a<b<8/3\), \eqref{eq5} gives \(3/5<p_-\le p_+<1\). Both \(s=\sqrt{df(d)}\) and \(H=\sqrt{d/f(d)}\) are strictly increasing onto \((0,\infty)\). The log slopes of \(H\) as a function of \(s\) lie between \((1+p_-)/(1-p_-)\) and \((1+p_+)/(1-p_+)\), both greater than four. Thus integer widths sample \(d\) with successive ratios tending to one. Also
+\[
+                 sH(s)=d,\qquad H(s)^{-2}=f(d)/d.
+\]
+As \(x\downarrow0\), every profitable width tends to infinity since each fixed width has positive cost at the crossing. Write \(u=c_0t/b_0(g)\). Apart from the factor \(b_0(g)/c_0^2\), the objective in H3 is
+\[
+                 \frac{u(1+o(1))-f(d)(1+o(1))}{d}.
+\]
+If \(f(R)=u\), a profitable width requires \(d\gtrsim R\) by \eqref{eq5}. A trial near \(2R\) earns at least a constant times \(u/R\), whereas \(d/R\to\infty\) gives \(o(u/R)\) at most. On the intervening compact band both errors together cost \(o(u/R)\). The relative mesh and \eqref{eq5} allow rounding an optimizer of \(D\). Consequently the excess above \(B\) satisfies
+\[
+ \mathcal P_{\rm R}(g)-B(g)
+    \sim \frac{b_0(c)}{Qc_0^2}\,D\big(c_0t'x/b_0(c)\big).
+\]
+Here the replacement of \(b_0(g)\) by its limiting value uses dilation. The excess is \(o(x)\), so \(B\) is exactly the tangent. An unknown quadratic background could dominate the excess since \(a>2\). The rescaling and ordered-reading argument after \eqref{eq16} now applies to R as well.
+\end{proof}
+
+\paragraph{Computing a duration versus enforcing it.}
+Inverting \(s(d)\) to relative \(o(1)\) is polynomial in the bit length of the width by the positive lower log slope, bisection and the evaluation bounds of Section~\ref{proof}. A countdown from a rounded approximation to \(H(s)\) would allow \(O(s^2)+\operatorname{poly}(\log s)\) setup time since \(H(s)\) grows faster than \(s^4\). For binary decrements through \(n\) the total number of trailing zero visits is \(\sum_{j\ge1}\lfloor n/2^j\rfloor=n+O(\log(n+1))\). These are timing estimates only. They do not establish that a finite interaction can enforce that duration while hiding its internal states from every allowed perturbation.
+
+\paragraph{Conditional changes of observable.}
+Under H0 and H3 for the cost of Theorem~B put \(p=1/(q-1)\), \(P_h=(1+p)/(1-p)>4\). Let \(z=-\log_2(c_0t/b_0(c))\). All maximizing spacings have the same limiting ratio to \(2^{R(z)}\) by the unique maximum in \eqref{eq10}, where \(R(z)\) is the inverse log cost of Section~\ref{inverse}. Therefore at every maximizing width
+\[
+ \log_2 s=\tfrac12(R(z)-z)+\mathrm{const}+o(1),\qquad
+ \log_2 h(s)=\tfrac12(R(z)+z)+\mathrm{const}+o(1).
+\]
+Use \(s_{\min}\) for the smallest maximizing width and \(h_-,h_+\) for the extreme heights among maximizers. The last three rows of Table~\ref{factors} are additional implications for positive observables satisfying the estimates in those rows. The proposed interpretations are motivated by \cite[Theorems A--C]{stable}. None of these three estimates is proved for the substituted clock. In particular a finite edit changes only finitely many symbols of a background configuration and costs the resulting sum of local energy changes. Its least positive cost, if attained, is distinct from a quantum spectral gap.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.28\linewidth}>{\raggedright\arraybackslash}p{.41\linewidth}cc@{}}
+\toprule
+Quantity & Required estimate & Power & Factor \\
+\midrule
+Pressure excess & H0 and H3 & \(q\) & \(1\) \\
+Either excess slope & As above, by convex secants & \(q-1\) & \(1\) \\
+\midrule
+Edit energy \(\Delta\) & \(\Delta\sim c_1 t s_{\min}\) & \(2-q/2\) & \(-1/2\) \\
+Horizontal length \(\xi\) & \(\xi\sim c_2 s\) at an optimizing width & \(1-q/2\) & \(-1/2\) \\
+Time scale \(\tau\) & \(c_3 h_-^2\le\tau\le c_4 h_+^2\) & \(-q\) & \(-1\) \\
+\bottomrule
+\end{tabular}
+\caption{Conditional ground-state scalings under H0 and H3. The last three rows also assume the displayed comparisons, with fixed \(c_i>0\). Power denotes the logarithmic power in \(x\). The factor multiplies \(JK\) and in the last row applies only to the growing weight.}\label{factors}
+\end{table}
+
+Apply \eqref{eq1} to the two log equations and \(\log_2 F=-z-R(z)+\mathrm{const}+o(1)\). This gives each factor in the table. For example the width contributes \(-1/2\) times the correction after the linear terms cancel. For an integrated time or an inverse relaxation rate satisfying the last row, the comparison gives a bounded log error and a time versus length exponent \(2P_h\) if the length row holds too. The time comparison alone does not imply ratio convergence. Any limit-computable \(P_h>4\) corresponds to \(q=2P_h/(P_h-1)\) in the range of R.
+
+\paragraph{Amplitude under the same extra comparisons.}
+For the halting choice \(P_h=5+\sum_{i\in H}4^{-i-1}\) use increasing simulated slopes \(p_j\to (P_h-1)/(P_h+1)\) for the cost, inside a suitable rational interval. The accumulated deficit gives \(d^p f(d)\to\infty\) as above. Then \(L_s=H(s)/s^{P_h}=(d^p f(d))^{-(1+P_h)/2}\to0\). At an optimum \(x\asymp s/H(s)\), whence
+\[
+ D_s=s x^{1/(P_h-1)}\asymp L_s^{-1/(P_h-1)}\longrightarrow\infty .
+\]
+Under the respective hypotheses in Table~\ref{factors}, energy and length exceed their pure scales by order \(D_s\), and the time exceeds its pure scale by order \(D_s^2\). The pressure excess and its slopes are suppressed by order \(D_s^{-2}\). If the length and time comparisons hold, \(\tau/\xi^{2P_h}\asymp L_s^2\to0\). The common limiting optimizer ratio handles ties.
+
+
+\subsection{Finding the centre under the lattice hypotheses}\label{boxes}
+We finish the conditional finite-box claim of Theorem~G. Assume H0 and H1 for Q, H0--H2 for I or H0 and H3 for R. Distinguish two questions. Given a short bracket and coarse constants one can certify a requested location accuracy by Section~\ref{ordered}. For the array entries in Theorem~C it suffices that the errors eventually become small. We give a single schedule of the latter kind.
+
+At a computable table, cutting large cubes into boxes of side \(L\) costs at most \(K_0/L\) in pressure per site. Indeed at most a constant times \(L^{m-1}\) translates per box cross a cut, and their norms are bounded on the fixed scan interval. For Hermitian matrices use
+\[
+ \big|\ln\operatorname{Tr}e^{A+D}-\ln\operatorname{Tr}e^A\big|\le \|D\|
+\]
+by eigenvalue comparison. The same bound for minima uses the uniform norm. Comparing common multiples of any two side lengths proves existence of the limit and the bound, with \(K_0\) computable from supports, coefficient bounds and controls. The same estimates give uniform Lipschitz bounds in the controls. The finite sums, minima and matrix exponentials are computable. Convexity along the specified affine scans follows by the finite-volume variational formula and passes to the limit.
+
+\paragraph{Why the second differences separate.} At the onset the right difference is \(F(h)-2F(h/2)\), at least a positive constant times \(F(h)\) for all small \(h\) by \eqref{eq16} and \(2^{1-a}<1\), also for the ground formula. It is therefore at least a constant times \(h^b\). On the left the thermal pressure agrees with its twice continuously differentiable background on the warm interval, and the ground pressure is affine there. For I apply this to the zero-field thermal scan from H1, then use H2 for the field response. Thus \eqref{eq21} holds in the locating variable, with \(\sigma=2\) thermally and any \(\sigma>b\) for R. At the rational table one can hardwire a sufficiently short rational bracket and coarse constants for the individual computation. Opposite computable secants then squeeze the derivative at the differentiable point. These extra hypotheses supply the centring data of Section~\ref{intro}. Computability of the uncentred curve alone does not suffice.
+
+\paragraph{A nonadaptive schedule.} No constants in \eqref{eq21} need be given if the specified warm interval precedes the transition. In the designated rational scan interval of each construction, take integer \(z\to\infty\), grid pitch \(s=2^{-4z}\) and cube side \(2^{16z}\). Use finite-box pressure (or negative ground energy) with numerical error at most \(2^{-16z}\) in addition to the surface error. On bounded scan intervals the total error is \(O(2^{-16z})\). Test consecutive triples of grid points from the left. Take the first whose second difference exceeds \(s^{3/2}\) in either thermal scan or \(s^3\) for the ground scan. Use rational approximations to the finite readings and test against the exact dyadic thresholds. For the affine scan use its fixed inverse temperature. All windows wholly on the warm side give \(O(s^2)\) thermally, or zero in the ground limit. A window starting at the grid point immediately at or below \(c\) contains \([c,c+s]\), giving at least \(A s^b\). Since \(b<3/2\) thermally and \(b<3\) in the ground case, the first passing window eventually locates \(c\) to \(2s\). Use a fixed default at early failures. This eventual bound gives no stopping certificate at a specified accuracy without further information.
+
+Write \(P\) for the locating scan in any row. Evaluate the symmetric difference \(P(c+x)+P(c-x)-2P(c)\) with that estimate in place of \(c\). It is \(F(x)(1+o(1))\) for the thermal scans, and is exactly \(F(x)\) at the true ground centre. In the isotherm use the field difference from zero at the estimated inverse temperature. The extra error is \(O(s)\) by uniform Lipschitz continuity in the controls. At all three positive displacements for \eqref{eq10a}, the signals are at least a constant times \(2^{-b(z+O(z^{1/3}))}\). Hence this is a vanishing relative error. One can take \(z\) nearest to \(z_n\) and round the width to the nearest positive even integer. The shift of the time coordinate \(U(z)=\tfrac32z^{2/3}\) and the error in each rescaled offset tend to zero. For the \(1/6\) reading even a bounded log error is harmless. Floor the estimated positive differences at \(2^{-8z}\) before taking logs, to give a total procedure at early scales, and round the final number within \(1/n\). All finite-point choices, matrix evaluations and optimizations then have effective finite algorithms at the rational centre. For the whole correction curve, use the same scheme also on a \(1/z\)-mesh of offsets \(|v|\le z^{1/6}\). On each fixed compact interval the same error estimates apply. The dilation bounds on \(D\) and the relative equivalent give bounded log errors from rounding the scale and width there. They disappear after division by \(z^{1/6}\). Equicontinuity along the tail and the vanishing mesh of \(U(z)\) preserve all limits. The costs are enormous. Include all finitely many candidate centres to choose the boxes before any values are known.
+
+Thus under the chosen row of Theorem~G a \emph{single finite calculation per array entry} suffices in the arithmetic theorem. There is no charge of another limit for volume, numerical error, or locating the onset. These side and precision bounds say nothing about the number of local samples required to measure free energy.
+
+\paragraph{Comparing a curve and a graph.}
+Choose a noncomputable limit-computable \(q\) inside the thermal interval. Use the path of Theorem~C both in the abstract envelope and in Theorem~E with \(\delta=q-3/4\in(1/2,2/3)\). The drifts differ, but \eqref{eq9} and the \(1/6\) normalization give the same triangular amplitudes and limiting column answers. One planar graph started from zero suffices almost surely for the latter by Section~\ref{record}. With uniformly computable finite-transcript probabilities, neither exponent admits effective stopping with success above half at every precision, by the de Leeuw--Moore--Shannon--Shapiro argument \cite{dlmss} in Proposition~\ref{finite}. A lattice interpretation of the envelope in this comparison would additionally require H0 and H1 for Q or H0--H2 for I.

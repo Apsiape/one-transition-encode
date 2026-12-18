@@ -1,0 +1,75 @@
+\clearpage
+\section{Reproducing the finite examples}\label{programs}
+The programs are at \href{https://doi.org/10.5281/zenodo.25143431}{doi:10.5281/zenodo.25143431}. For each name below run \texttt{python -I -B name.py} with the indicated name in place of \texttt{name}. Use a writable copy with assertions enabled. The eight programs in the first list use the Python standard library (Python 3.11 or later). Each writes a JSON record next to the program. The completion flag should be true at the end. A rerun replaces that record and timings vary. Integer and rational comparisons are exact except for the explicitly floating-point diagnostic in the pulse example. These finite tests neither certify a limiting set nor establish a hypothesis of Theorem~G or Section~\ref{noisy}.
+
+\begin{description}[font=\normalfont\ttfamily,leftmargin=7.1em,style=multiline]
+\item[defect] For six groups of three spacings and \(2^{17}\) slope histories, the dual fractions and the enumeration of \(4095\) nonempty erased supports per switch agree. With initial price one the maximum is in \([2.330585236002,2.330585236003)\).
+\item[exchange] Configuration determinants and product-basis elimination agree on \(2916\) comparisons on seven spins. In \(2912\) the answer differs from using the mean speed.
+\item[comb] The reverse resistor recursion and forward transfer bounds intersect for each truncated comb. For the final alternating row at \(r=2^{26}\) their common interval for \(r/G(1/t)\) has endpoints \(1.047477350149895\) and \(1.047477350149896\).
+\item[root\_change] On seven biased spins, \(729\) rate tables, four shifts and two changes of the root rate give \(5832\) exact agreements between the direct solution and \(G_*/(1+\epsilon G_*)\). Omitting \(Q_o\) gives \(5824\) discrepancies. Below a pole these are algebraic resolvents. The recorded output \texttt{root\_change.run.json} includes the digest of the comparisons.
+\item[patch] There are \(19602\) comparisons. All \(4050\) neutral nonzero patterns counted with their speed tables give one negative direction at the tested shift.
+\item[resistance] Two moment expansions agree through degree 18. Including the tail gives \(1.013740202801099<m<1.013740202801110\).
+\item[clocks] Forward and backward calculations of the derivative and the sum of adjacent transposition effects agree in \(528\) tests on five bits. The latter is positive in \(517\).
+\item[pulse] All \(3153920\) floating stationary-point values lie in the rational grid bounds. The low interval lies below \(1/32\) and the high interval above \(3/32\).
+\end{description}
+
+\paragraph{Additional independent checks.}
+The following programs print their results. The resistance check uses the standard library and reads \texttt{resistance.run.json} next to it, either as supplied or after running \texttt{resistance}. The others use NumPy. The budget and string checks also use SciPy, and the string check uses mpmath. One tested combination is Python 3.12, NumPy 2.3.5, SciPy 1.16.3 and mpmath 1.3.0. The numerical comparisons are diagnostics, with the last digits dependent on the libraries.
+\begin{description}[font=\normalfont\ttfamily,leftmargin=10.6em,style=multiline]
+\item[check\_duality] Five maxima of powers test the shift identity and \eqref{eq6} on grids. The latter has relative errors below \(10^{-4}\). There are no violations in the sampled bounds for \eqref{eq7} and dilation.
+\item[check\_thmB] For \(q=3/2\) and the triangular path of height \(0.4\), the largest sampled error in \eqref{eq1} is below \(0.011\) at the last scale for each weight. The computation uses blocks of increments of \eqref{eq8}.
+\item[check\_budget] Linear programming and the threshold in \eqref{eq12} agree to within \(10^{-7}\) on \(3000\) finite random instances.
+\item[check\_rootchange] On six fair spins there are no violations of \eqref{eq17} in \(600\) tests. The corrected rank-one formula agrees to relative error below \(10^{-10}\). The uncorrected expression differs by more than \(10^{-9}\) in relative terms in \(1194\) of \(1200\) cases for the stated seed. The graph, biases and rate tables differ from the seven-spin example.
+\item[check\_string] For \(v(x)=x^{3/2}\), the closed form gives \(k_v(1)\simeq0.948380230596\). Discrete minimization at \(\theta=1,2\) agrees with \(k_v(1)\theta^{2/5}\) to within \(10^{-6}\).
+\item[check\_resistance] Direct exchange differences reproduce the first six shifted moments exactly, from \(\mu_0=1/2\) to \(\mu_5=2155993/768\). The six-term estimate has tail at most \(1.75\cdot10^{-6}\).
+\end{description}
+
+\subsection{The infinite tail in the resistance calculation}
+
+Use the two-sided comb with infinite teeth seen in fixed interior windows of the construction. All vertical speeds are 1. The speed along a spine edge from \(x\) to \(x+1\) is \(1+\sigma_{(x,1)}/2\), where \(\sigma\) is a fair sign. All refresh rates are 32. Write \(C=N-I\) on products of degree at least two, and temporarily use unweighted higher coefficients in \eqref{eq20b}. The linear edge block is the identity since the mean speed is one. Its coupling to the higher block is zero on vertical edges, and up to a global choice of orientation sends a spine unit vector to
+\[
+       b_x=\tfrac12(\sigma_{(x,0)}-\sigma_{(x+1,0)})\sigma_{(x,1)} .
+\]
+This follows by taking the exchange difference of the linear coordinate and a product coordinate. Denote the coupling map by \(U\). All \(b_x\) consist of two degree-two products and are orthogonal for distinct \(x\).
+
+Eliminate the independent edge variables. The high-degree exchange form becomes \(D_* = D_{\rm high}-UU^*\). It is nonnegative by completing the exchange square and bounded above on the full space by \(9N\) in form sense, by the unit-swap comparison, maximum degree three and speed at most \(3/2\). Consequently \(T=C^{-1/2}D_*C^{-1/2}\) satisfies \(0\le T\le18I\). Solving the block equations for a forcing \(J\) on the spine gives the edge inverse quadratic form
+\[
+ \|J\|^2+\langle UJ,(32I+T)^{-1}UJ\rangle ,
+\]
+since \(C^{-1/2}UJ=UJ\). One can first do the completion on finite sums and then work in the weighted space with invertible bounded high block. This uses weight \(C\) instead of \(N\), an invertible change between the weighted coordinates on higher degrees. The edge inverse is unchanged.
+
+For \(J\) equal to one on \(L\) consecutive edges and zero elsewhere, divide by \(L\) and take \(L\to\infty\). The limit is \(m\) by the interior-row calculation. For a polynomial \(P\) the second term becomes \(\sum_x\langle b_x,P(T)b_0\rangle\), a finite sum by locality. Thus with \(\mu_j=\sum_x\langle b_x,(9I-T)^j b_0\rangle\),
+\[
+ \left|m-1-\sum_{j=0}^{18}\frac{\mu_j}{41^{j+1}}\right|
+       \le \frac1{64}\left(\frac9{41}\right)^{19}.
+\]
+Indeed \(\|UJ\|^2/L=1/2\) and \(\|9I-T\|\le9\). This controls the unseen infinite tail independently of the implementation.
+
+\subsection{A finite tolerance for the midpoint reading}
+
+For the finite pulse test use a separate sparse construction. Take
+\[
+ \alpha=\frac9{25}+\frac{j}{262144},\quad -192\le j\le192 .
+\]
+For each integer \(N\ge256\) set \(z=N^6,\ h=N^2,\ w=N\). On \([z,z+h]\) put a triangular pulse of height \(b_NN/8\), \(b_N\in\{0,1\}\), peaking at \(z+h/2\), zero at both ends. Denote their disjoint union by \(A\), extended by zero elsewhere. Use
+\[
+ R(y)=\alpha y-A(y),\qquad f(2^{R(y)})=2^{-y},\qquad F=\mathcal D f .
+\]
+All slopes of \(R\) lie in \([24/67,4/11]\) because the pulse slopes have magnitude at most \(1/(4N)\). A polynomial time bit stream in \(N\) suffices for the evaluation bound of Section~\ref{inverse}.
+
+Allow a common calibration shift \(|r|\le h/32\) in log distance, keeping \(h,w\) fixed. In addition multiply each of the three readings independently by any number in \([1/2,2]\). The resulting midpoint reading of \eqref{eq1} differs from \(b_N/8\) by \emph{strictly less than \(1/32\)}. Thus a fixed threshold \(1/16\) works throughout this finite example.
+
+To prove the bound set \(y=z+r+hv\) for \(v=0,1/2,1\), and in \eqref{eq2} use \(d=2^{R(y+u)}\). Then
+\[
+ L(y)=-(1+\alpha)y+
+       \max_{u>0}\big[\log_2(1-2^{-u})-\alpha u+A(y+u)\big].
+\]
+At every maximum \(m=2^{-u}\) lies in \([24/91,4/15]\) by the two slope bounds, comparing \(m/(1-m)\) with the slopes of \(R\) even at corners. Thus \(1<u<2\). This also holds for the pulse-free maximum. Over the relevant interval no other pulse occurs. Replacing \(A(y+u)\) by \(A(z+hv)\) therefore changes each maximum by at most \((|r|+2)/(4N)\). The pulse-free term is affine and cancels. The absolute normalized error including the log measurement errors is at most
+\[
+              \frac{2(h/32+2)}{4N^2}+\frac2N <\frac1{32}.
+\]
+
+At \(N=256\) the grid calculation ranges over all \(385\) slopes and \(8192\) shifts per slope. It brackets logarithms after range reduction by summing 20 terms of the inverse hyperbolic tangent series and bounding the tail at \(v=(x-1)/(x+1)\) by \(2v^{41}/(41(1-v^2))\). For \(m\) on a mesh of pitch \(2^{-18}\) covering \([0.26,0.27]\) the derivative in absolute value on each piece is at most 6. With integer scale \(2^{50}\), the total rounding allowance per maximum is \(8\cdot2^{-50}\), in addition to \(6\cdot2^{-18}\) for the mesh. The direct proof above covers real shifts between the sampled values.
+
+\subsection{Dependencies and scope}
+Theorems A--E are proved here under their respective hypotheses. Theorem~F uses inverse string uniqueness \cite[Theorem 6.1]{stringinv}. Theorems A--F do not require a lattice pressure realization. Proposition~\ref{discount} is a variational estimate. For the conditional Theorem~G, H0 and H1 are unproved for Q, H0--H2 are unproved for I, and H0 and H3 are unproved for R. The ground construction of \cite[Theorems A--C]{stable} does not supply clock substitution here. The additional magnetization condition and the last three comparisons in Table~\ref{factors} are separate assumptions. In Section~\ref{noisy}, N1--N3 for the changed program are additional to the restart construction of \cite[Sections 6--9]{oracle}. The ordering-cut converse in Section~\ref{uses} uses \cite[Theorem A]{ordering}. The logical reductions of Section~\ref{logical} are about decisions and do not establish physical existence. Versions and deposit links are given in the references.

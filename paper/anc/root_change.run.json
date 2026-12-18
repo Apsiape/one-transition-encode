@@ -1,0 +1,54 @@
+{
+  "complete": true,
+  "edges": [
+    [
+      0,
+      1,
+      4
+    ],
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      2,
+      3,
+      5
+    ],
+    [
+      1,
+      4,
+      2
+    ],
+    [
+      2,
+      5,
+      3
+    ],
+    [
+      5,
+      6,
+      2
+    ]
+  ],
+  "times": [
+    2,
+    7,
+    23,
+    127
+  ],
+  "verified_tables": 729,
+  "comparisons": 5832,
+  "agreement": true,
+  "naive_discrepancies": 5824,
+  "extra_negative_direction": {
+    "2": 0,
+    "7": 729,
+    "23": 729,
+    "127": 729
+  },
+  "baseline": "bias 1/5, refresh 2, exchange 5 + b (5 spectator_bit - 1)",
+  "wall_seconds": 2158.68,
+  "sha256": "7d143d422f5ffd761c04fad10a3b199fd6e474d9479ee4dd1bc70895b85ff4b4"
+}

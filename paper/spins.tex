@@ -1,0 +1,146 @@
+\section{One spin on a graph}\label{spin}
+Start with a path and attach finite side branches. Neighbours trade bits and every vertex occasionally draws a fresh bit. At two widely separated times a small trace of the earlier value may remain. It depends on how many side branches a disturbance could have visited. A ratio of two correlations cancels the common exponential cost of refresh. We will put the information in the lengths of the branches.
+
+\subsection{The observation and its exponent}
+
+Take a connected infinite graph of uniformly bounded degree with a root \(o\). At every vertex refresh a bit independently from the common Bernoulli law of bias \(0<p<1\) at rate \(\lambda>0\). On each edge exchange the two bits at a rate in \([c,C]\), \(0<c\le C<\infty\), depending arbitrarily on a fixed finite neighbourhood, unchanged by swapping the two bits. Dependence on position is allowed. Start in product equilibrium. For the centred variance-one spin at the root let \(C_o(t)\) be its autocorrelation and
+\[
+ H(t)=e^{\lambda t}C_o(t),\qquad W(t)=C_o(t)^2/C_o(2t).
+\]
+Use only \(W\) in the observation, with \(L(z)=\log_2 W(2^z)\) in \eqref{eq1}. Call the root recurrent for this measurement when \(\int_0^\infty H(t)\,dt=\infty\).
+
+An effective presentation throughout these graph results supplies an algorithm returning the \emph{complete finite list of neighbours} of each vertex, computable bias, refresh and local rates, and effective degree, range and rate bounds. In particular one can build each finite ball and compute its size. The distinction from decidable adjacency is standard \cite{graph}. We give a counterexample below because choosing the weaker convention changes the range of exponents.
+
+\begin{mainthm}[Return powers]\label{root}
+Among effectively presented systems of this kind with recurrent root, the possible existing logarithmic powers \(\delta=-\lim_{t\to\infty}\log W(t)/\log t\) are \emph{exactly} the limit-computable reals in \([1/2,1]\). For every such \(\delta\) and every admissible \(K\subset B\), one graph of maximum degree three gives simultaneously that \(\delta\) and the set \(JK\) for \eqref{eq1} with \(\gamma=1/6\), for \emph{every} allowed choice of \(p,\lambda\) and exchange rates. A rational centre has fair bits, rate-one refresh and rate-one exchanges. Its single-spin changes all have positive rates. For \(1/2\le\delta<1\) one may alternatively use a computable subgraph of a finite-dimensional cubic lattice, increasing the degree bound. For planar half-line combs with tooth lengths \(O(1+n)\) in column \(n\), the sharp interval is \([1/2,2/3]\). Even sublinear teeth attain it. Thus the universal amplitude test of Section~\ref{tests} works in an elementary passive equilibrium record. The allowed rate changes preserve uniform refresh and reversibility.\end{mainthm}
+
+\paragraph{Resolvent comparison.} For clarity take finite connected exhaustions with free edges first, using fixed outside data for the rate arguments. Reversibility holds termwise. Write \(e_i\) for the standardized spin at \(i\) and also for the corresponding basis vector in the linear sector. On mean-zero functions the negative generator shifted down by \(\lambda I\) is
+\[
+                             A=D+\lambda(N-I)\ge0,
+\]
+where \(D\) is minus the exchange generator and \(N\) multiplies a product of \(k\) distinct centred normalized bits by \(k\). These products are an orthonormal basis. The exchange form lies between \(c\) and \(C\) times the unit-swap form by the squared-difference formula. The latter preserves the linear subspace of single spins and acts there by the unweighted graph Laplacian \(\Delta\). The actual \(D\) need not preserve it. For \(s>0\),
+\begin{equation}\label{eq17}
+ G(s)=\int_0^\infty e^{-st}H(t)\,dt
+ \quad\text{satisfies}\quad
+ \langle e_o,(s+C\Delta)^{-1}e_o\rangle
+ \le G(s)\le
+ \langle e_o,(s+c\Delta)^{-1}e_o\rangle .
+\end{equation}
+Indeed the resolvent quadratic form is the supremum of \(2\langle e_o,v\rangle-\langle v,(s+A)v\rangle\) in the corresponding space. The comparison operators have the root spin in the invariant linear sector, where \(N-I=0\). Bounded degree, bounded rates and finite range bound the influence of an exterior at dependency distance \(n\) through time \(t\) by a constant times \(\sum_{j\ge n}(C't)^j/j!\), by counting time-ordered paths of local clocks. Thus finite correlations converge and are computable for the effective presentation above, by truncating the path tail and exponentiating finite matrices. The finite \(H\)'s are nonnegative, decreasing and at most one by the spectral theorem. Dominated convergence proves \eqref{eq17} in the limit. This argument handles arbitrary nonlinear exchange speeds within the stated class.
+
+For any simple path of length \(r\) from the root, Cauchy--Schwarz on paths and averaging imply
+\[
+ |v(o)|^2\le 2\|v\|_2^2/(r+1)+2r\langle v,\Delta v\rangle .
+\]
+Such paths exist for every \(r\). Take \(r\asymp\sqrt t\) in \eqref{eq17} at \(s=1/t\). The equivalent supremum of squared root value divided by the energy including \(s\|v\|^2\) gives \(G(1/t)\lesssim\sqrt t\), so \(H(t)\lesssim t^{-1/2}\) by monotonicity. Here and below constants in \(\lesssim\) need not be the same for different choices of law.
+
+For the converse bound on the exponent, the autocorrelation is a Laplace transform by reversibility. Equivalently take a weak limit of the finite spectral laws, tight by the bounded first moment at the local spin. Recurrence forces the edge for \(H\) to be zero, so \(-\log H(t)/t\to0\), by restricting the integral to any interval at the edge. Telescoping yields
+\[
+           -\log H(t)=\sum_{j\ge0}2^{-j-1}[-\log W(2^j t)] .
+\]
+Thus a finite logarithmic power of \(W\) is also that of \(H\), by bounding the summands with \((\delta\pm\epsilon)\log(2^jt)\) for large \(t\). It is at least \(1/2\) and at most 1 by recurrence. Computable samples give limit computability.
+
+\subsection{Growing the branches} Take \eqref{eq8} with \(\alpha=\delta\) and \(\gamma=1/6\). Now allow both endpoints. Start with the running averages in \([1/2,1]\). For large \(n\) clip the final increment to
+\[
+ [1/2+c_0(n+1)^{-1/12},\,1-c_0(n+1)^{-1/12}]
+\]
+using rational margins with this order of magnitude. For \eqref{eq9} at an endpoint one must actually keep space for the path. Do this by first clipping the \emph{averages} to the interval with twice the margins, then adding the path increments and clipping to the displayed outer interval. Use, for example, \(c_0=1/32\) and round the inner and outer margins to accuracy \((n+1)^{-2}\) for large \(n\). The margins vary by \(O((|j|+1)/n)\) over \(|j|\le n/2\). Since the path increments are \(O(n^{-1/6})\) the final clipping is eventually inactive. Thus \eqref{eq9} still holds with the inner clipped averages. For an interior target the slopes are eventually bounded away from both endpoints.
+
+Define \(r(2^z)=2^{z-R(z)}\), \(V(r(2^z))=2^{R(z)}\) for \(z\ge0\). Both increase to infinity, \(r(t)V(r(t))=t\), and \(V(r)/r\) is nondecreasing. On a half-line backbone rooted at 0 attach at each integer \(n\ge1\) a finite binary tree with between \(V(n+1)-V(n)\) and a constant times that number plus a constant vertices. A single stem edge joins the tree root to the backbone. We give the rounding rule explicitly. The lower logarithmic slope of \(V\) is at least 1, so \(V(n+1)-V(n)\ge V(n)/n\ge1\). Approximate the difference within \(1/4\), round up and add one. Use that many vertices in breadth-first order on the infinite rooted binary tree. All degrees are at most three. The data are computable by monotone inversion of \(z-R(z)\) with strict brackets. Since \(z-R(z)\gtrsim z^{11/12}\) for large \(z\), tree depth through column \(n\) is \(O(1+(\log(n+1))^{12/11})\), hence at most \(O(n)\). The number of vertices through column \(n\) is comparable to \(V(n+1)\) by telescoping.
+
+For all powers below 1, the slope of \(\log V\) against \(\log r\) is eventually bounded above, so differences are \(O(V(n)/n)\) and grow at most as a fixed polynomial in \(n\). Choose sufficiently many extra coordinate axes so each attached set fits as a filled or partially filled cube of side \(O(n)\) in its column, enumerating vertices in increasing max norm and using only connected within-column edges and the backbone edges. If the target is at most \(2/3\), use \(2/3\) in place of 1 in the inner and outer clipping bounds, starting with the averages in \([1/2,2/3]\). The log slope of \(V\) is at most 2 and \(V(n)/n^2\to0\) since \(2z-3R(z)\to\infty\). A single vertical tooth of length \(o(n)\) works, even at the endpoint. Use graph distance for locality. Extra ambient edges between columns are absent.
+
+\paragraph{The sharp range for combs.} On a planar half-line comb with tooth lengths \(O(1+n)\), the first \(r\) columns have \(O(r^2)\) vertices. In the lower bound of \eqref{eq17} take a linear taper from 1 to 0 along the first \(r\) spine edges, constant along each tooth. At \(r\asymp t^{1/3}\) its energy with mass \(1/t\) is \(O(t^{-1/3})\). Thus \(G(1/t)\gtrsim t^{1/3}\), so the root is recurrent. An existing power strictly above \(2/3\) would give \(H(t)\le t^{-2/3-\epsilon}\) eventually for some \(0<\epsilon<1/3\) by telescoping. Integrating contradicts the lower bound. The construction just given attains the full closed interval, with independent corrections, even for sublinear teeth. The height hypothesis matters to this upper bound.
+
+\paragraph{Root estimate.} Put \(r=r(t)\). Average the preceding path inequality over all vertices through column \(\lfloor r\rfloor\), each at distance \(O(r)\), to obtain the upper bound \(G(1/t)\lesssim r\). There are at least a constant times \(V(r)\) vertices. For the reverse bound take the function equal to \((1-n/\lfloor r\rfloor)_+\) on the entire column \(n\). Its energy is \(1/\lfloor r\rfloor\), its squared norm is \(O(V(r))\) by summing only through column \(\lfloor r\rfloor-1\), and it equals one at the root. Thus
+\begin{equation}\label{eq18}
+                            G(1/t)\asymp r(t).
+\end{equation}
+In particular the root is recurrent. This proof avoids assuming a doubling constant for \(V\) at \(\delta=1\).
+
+It remains to undo the Laplace smoothing. Monotonicity gives \(H(t)\lesssim r(t)/t\). Also
+\[
+ G(1/(Bt))\le \int_0^t H(u)\,du +Bt\,H(t)
+                  \le e\,G(1/t)+Bt\,H(t).
+\]
+For \(\delta<1\) a sufficiently large fixed \(B\) makes \(r(Bt)/r(t)\) exceed twice the needed comparison ratio in \eqref{eq18}. At \(\delta=1\), take \(B=2^{C_1z^{1/12}}\) with \(z=\log_2t\). The lower margin on the log slope of \(r\) gives the same inequality for \(C_1\) large. Consequently
+\[
+                 \log_2 H(2^z)=-R(z)+O(1+z^{1/12}).
+\]
+The error is bounded for \(\delta<1\). Since \(W=H(t)^2/H(2t)\) and \(R\) is Lipschitz, the same bounds hold for \(\log_2 W(2^z)\). This proves both the exponent and \(JK\) by \eqref{eq9}. Finite experimental access at the centre uses just two spin autocorrelations. Their absolute size can be exponentially small. No efficient sampling assertion is included.
+\subsection{Why deciding edges is insufficient}
+\begin{prop}\label{weak}
+There is a sublinear planar comb of degree at most three with decidable adjacency, unit exchange and unit refresh, and a recurrent root whose two-time power exists but is not limit computable.
+\end{prop}
+\begin{proof}
+Let \(W_i\) be the usual enumeration of c.e. sets and put
+\[
+ \beta_n=\tfrac14+\sum_{i\ge0}4^{-i-2}{\bf1}_{|W_i|\ge n},\qquad
+ \beta=\tfrac14+\sum_{i\ge0}4^{-i-2}{\bf1}_{|W_i|=\infty}.
+\]
+Then \(\beta_n\downarrow\beta\), each \(\beta_n\) is uniformly left-c.e., and \(\beta\) computes the infinitude predicate by separated base-four digits. The tail is at most a third of the digit weight. Infinitude is \(\Pi^0_2\)-complete as above and computes the second jump, which is not computable in the first by diagonalization. In particular \(\beta\) is not limit computable. At column \(n\ge2\) include tooth vertex \(k\ge1\) exactly if \(k<n^{\beta_n}\). This strict inequality is enumerable. Enumerate all spine and tooth vertices without repetitions and label them by order of appearance, fixing the root first. Given two labels one can wait for both coordinates and decide the comb edge relation. Every tooth is a finite initial segment, the graph is connected of degree at most three, and all speeds can be one. Use fair bits at every site. The edge decision is computable.
+
+The first \(r\) columns have \(r^{1+\beta+o(1)}\) vertices. For the lower estimate use the last half of the columns, and for the upper use \(\beta_n\le\beta+\epsilon\) eventually. Every vertex there is at distance \(O(r)\). With \(r=\lfloor t^{1/(2+\beta)}\rfloor\), the taper and path bounds just proved sandwich \(G(1/t)\) between \(t^{\nu-o(1)}\) and \(t^{\nu+o(1)}\), where \(\nu=1/(2+\beta)\). Writing \(V(r)\) for the number of vertices in those columns, the lower bound is of order at least \((1/r+V(r)/t)^{-1}\), the upper at most a constant times \(r+t/V(r)\). Thus the root is recurrent. Monotonicity bounds \(H(t)\) above by \(eG(1/t)/t\). For any fixed \(\epsilon>0\),
+\[
+ t^{1+\epsilon}H(t)\ \ge\ G(t^{-1-\epsilon})-eG(t^{-1}).
+\]
+The first term dominates. Let \(\epsilon\downarrow0\) in the logarithmic exponents. Both \(H\) and \(W\) have decay power \(1-\nu\), which computes \(\beta\).
+\end{proof}
+The failure is in computing the complete finite ball. A degree bound says when a full list of maximum size can be closed, but gives no stopping test for a shorter list. Computability of finite readings alone would suffice for the upper bound on the complexity of the exponent.
+\subsection{Which local probes see the signal?} For any fixed centred cylinder observable \(f\) write \(e_i\) for the standardized spin and
+\[
+                 a(f)=\sum_i\langle f,e_i\rangle
+                      =\sqrt{p(1-p)}\,\frac{d}{dp}\mathbb E_p f .
+\]
+In this derivative hold the test fixed, including its centring constant. Differentiate its finite product expectation. If \(a(f)\ne0\), the autocorrelation after removing the bulk exponential is \emph{asymptotic to \(a(f)^2 H(t)\)} on these graphs. In particular every such probe, even at an arbitrarily distant fixed site, has exactly the same normalized profiles and correction shapes. Every nonconstant increasing local test has positive derivative at every interior bias, by conditioning on individual bits. If \(a(f)=0\), the corresponding shifted correlation is integrable. Thus the derivative tests recurrence exactly.
+
+To see this, put \(\mathcal E(v)=\langle v,Av\rangle\) and \(v_i=\langle v,e_i\rangle\). Form comparison bounds \(\sum_{i\sim j}|v_i-v_j|^2\) and the squared norm of the degree-at-least-two part by constants times \(\mathcal E(v)\). Hence for \(g=f-a(f)e_o\),
+\[
+           |\langle g,v\rangle|^2\le C_f\mathcal E(v)
+\]
+by paths from \(o\) to the support and Cauchy--Schwarz. The resolvent supremum gives \(\int_0^\infty\langle g,e^{-tA}g\rangle dt<\infty\), and monotonicity gives an \(O(1/t)\) pointwise bound. Meanwhile \(tH(t)\to\infty\) by the lower estimate just proved, including at the upper endpoint where \(\log_2 r(t)\gtrsim z^{11/12}\). Cauchy--Schwarz for the positive semigroup as a quadratic form controls the cross terms. This proves the assertion, also for cross correlations of two such probes with the product of their coefficients. The integrability criterion itself works on every recurrent graph in \eqref{eq17}, since adding a vector of finite inverse-energy norm cannot make an infinite norm finite.
+
+\subsection{Changing the refresh at one site} Let \(1/2\le\delta<1\). Change only the refresh rate at the root by \(\epsilon>-\lambda\). In the orthonormal product basis the resulting change is \(\epsilon P_o\), where \(P_o\) projects onto products containing \(o\). Split \(P_o=\Pi+Q_o\), with \(\Pi\) projecting just onto the linear root spin. On the mean-zero space \(0\le Q_o\le N-I\). Thus \(A_* = A+\epsilon Q_o\ge0\), and \eqref{eq17} still holds for its resolvent \(G_*\) because the extra form vanishes on the linear sector and the lower comparison with unit exchanges survives. In particular \eqref{eq18} holds. These statements also hold in infinite volume. The bounded projections are defined on the product basis, the exchange form is the closure from cylinders, and one can equivalently pass from finite exhaustions by the bounded-perturbation expansion of the semigroup, dominated on compact times by the exponential series. For that passage the unperturbed semigroups converge strongly on cylinder functions by the same path estimate as before and hence on all vectors by boundedness. Use the conditional expectations at the root to realize \(P_o\) on every exhaustion.
+
+Solving the rank-one resolvent equation at the root for \(A_*+\epsilon\Pi\) yields \(G_\epsilon=G_* /(1+\epsilon G_*)\) wherever defined on the positive resolvent parameter axis. Using the original \(G\) in this formula without the higher-degree correction would in general be wrong. For \(\epsilon>0\),
+\[
+ D(t)=1/\epsilon-G_\epsilon(1/t)
+     =\int_0^\infty(1-e^{-u/t})H_\epsilon(u)\,du\asymp1/r(t).
+\]
+Here \(H_\epsilon\) still removes the uniform bulk refresh. One has \(H_\epsilon(t)\asymp D(t)/t\). For the upper bound integrate on \([t/2,t]\). For the lower bound use \(D(Bt)\). The part \(u<t\) is at most \(2D(t)/B\), negligible for a sufficiently large fixed \(B\) since \(r(Bt)/r(t)\le B^{1/2}\). The part \(u>ABt\) is at most \(D(ABt)/(1-e^{-1})\), negligible for large fixed \(A\) by the positive lower log slope of \(r\). What remains is at most \(ABt H_\epsilon(t)\). Thus the power becomes \(2-\delta\) and \eqref{eq1} has set \(-JK\). For \(-\lambda<\epsilon<0\), \(G_*(s)\) decreases continuously from infinity to zero. There is a single positive solution to \(G_*(s)=1/|\epsilon|\), producing the eigenvector \((s+A_*)^{-1}e_o\) at energy \(-s\) with nonzero root overlap. On the orthogonal complement of the linear root spin the rank-one part vanishes and the absorbed form \(A_*\) is nonnegative, so at most one negative spectral dimension is possible. The root ratio tends to the positive atomic weight, its power is zero and \eqref{eq1} tends to zero. Both changes can be arbitrarily small and preserve reversibility, product equilibrium and strict positivity of the one-site rates.
+
+\paragraph{Signed changes on a finite patch.} There is a stronger law. Fix any nonzero finitely supported real pattern \((b_i)\). Replace the refreshes by \(\lambda+\tau b_i\), with \(\tau>0\) sufficiently small. Write \(B=\sum b_i\), \(f_b=\sum b_i e_i\). Keep the same shift by \(\lambda\), and use unnormalized correlations. Normalizing the probe by its variance makes no difference to the powers or shapes.
+\begin{prop}[Sign of the total change]\label{patch} On the graphs constructed for Theorem~E the following conclusions hold for small \(\tau>0\).
+\begin{itemize}
+\item For \(B>0\) the probe \(f_b\) gives power \(2-\delta\) and correction set \(-JK\).
+\item For \(B\le0\) \emph{every fixed local probe with \(a(f)\ne0\)} gives power zero and zero correction, for all sufficiently small \(\tau\) depending also on the probe. This includes the root spin. In particular the zero-sum case destroys the code for \emph{either} sign of a weak nontrivial change.
+\item These statements include \(\delta=1\). There the faster case keeps the power 1 while reversing the correction set. With one site, the result at this endpoint holds for the whole range \(\epsilon>-\lambda\), with \(\epsilon=0\) understood as the original case.
+\end{itemize}\end{prop}
+
+\begin{proof}For the faster case let \(A_\tau=A+\tau\sum b_iP_i\). For any real \(l\) one has
+\[
+ \sum b_i\Vert P_i v-l e_i\Vert^2
+       \ \ge\ (B/2)|v_o-l|^2-C_b\mathcal E(v).
+\]
+Indeed \(P_i v-l e_i=(v_o-l)e_i+(v_i-v_o)e_i+Q_i v\). The finite sums of squared deviations are controlled by the preceding path bound and the degree-at-least-two bound. Absorb the cross terms into half the positive \(B\). Taking \(l=0\) gives \(A_\tau\ge0\). For \(l=1\), completing the square shows
+\[
+ \begin{aligned}
+ D_b(t)&=\tau B-\tau^2\langle f_b,(1/t+A_\tau)^{-1} f_b\rangle\\
+ &=\inf_v\{t^{-1}\Vert v\Vert^2+\mathcal E(v)
+                      +\tau\sum b_i\Vert P_i v-e_i\Vert^2\}
+       \asymp 1/r(t).
+ \end{aligned}
+\]
+For the lower bound use the just-proved inequality and the energy cost \(\gtrsim |v_o|^2/r(t)\) in \eqref{eq18}. For the upper bound take a linear spin combination equal in coefficient to one across all columns up to the last touched column, then taper to zero at \(\lfloor r(t)\rfloor\) as in \eqref{eq18}. All the squared penalties vanish. If every \(b_i\ge0\), the lower bound also follows keeping a single positive site and using the path inequality to reach the root. Then no smallness is needed.
+
+Since \(D_b(t)\to0\), it equals the integral with factor \(1-e^{-u/t}\) above for the shifted correlation of \(\tau f_b\). Use exactly the same two tail cutoffs. For \(\delta=1\), keep the first dilation \(B_1\) fixed and take the second dilation \(A_1=2^{C_2 z^{1/12}}\) to make \(r(A_1 B_1t)/r(B_1t)\) sufficiently large by the lower margin. This gives
+\[
+        \log_2 H_{f_b}(2^z)=-2z+R(z)+O(1+z^{1/12})
+\]
+and the same expression for the logarithm of its ratio. The extra error vanishes on dividing by \(z^{1/6}\). This argument applies also to the one-site integral for arbitrary positive \(\epsilon\).
+
+For \(B<0\), the same long linear taper has energy approaching zero before the change, and its correction is \(\tau B<0\). For \(B=0\) add \(-s f_b\) to the taper. The cross term in the original energy tends to zero by the form Cauchy--Schwarz inequality. The limiting correction to the total energy is
+\[
+             -2s\tau\sum b_i^2+s^2\big(\mathcal E(f_b)+\tau\sum b_i^3\big),
+\]
+strictly negative for sufficiently small \(s>0\). Thus in both cases there is negative spectrum. On the orthogonal complement of any given \(f\) with \(a(f)\ne0\), the preceding estimate on \(g\) gives \(|v_o|^2\le C'_f\mathcal E(v)\). Hence \(\sum |b_i|\Vert P_i v\Vert^2\le C''_{f,b}\mathcal E(v)\). For sufficiently small \(\tau\) the changed form is nonnegative on this codimension-one space. The negative spectral projection has dimension one and the eigenvector has nonzero overlap with \(f\). The ratio tends to the squared overlap. This also explains why an argument using just the first-order total refresh change would miss the neutral case.\end{proof}

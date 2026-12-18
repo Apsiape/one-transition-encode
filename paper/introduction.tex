@@ -1,0 +1,119 @@
+\section{What survives a change of scale}\label{intro}
+Start with a convex curve and subtract its tangent at one point. Halve the distance to that point. What fraction of the excess above the tangent remains? For a power \(x^q\) the answer is always \(2^{-q}\). Even if the fraction tends to this value and every finite reading is computable, there may be no algorithm that returns the \(n\)-th digit of \(q\) on input \(n\). A late computation can change that digit at a scale we have yet to reach.
+
+There is a finer question even when \(q\) is known exactly. On logarithmic axes a power is a straight line. Draw a chord through two readings, vary a third point and record its signed distance in the vertical direction from the line. Repeat at smaller scales. After rescaling, which shapes return arbitrarily closely, and which can we rule out?
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[gray,->] (0,0)--(6.15,0) node[right] {\(z\)};
+\draw[gray,->] (0,0)--(0,2.2) node[left] {\(L\)};
+\draw[dashed,gray] (.55,1.93)--(5.55,.28);
+\draw[sea,very thick] (.55,1.93)--(3.05,1.60)--(5.55,.28);
+\draw[rust,very thick] (3.05,1.105)--(3.05,1.60);
+\draw[rust] (2.94,1.105)--(3.16,1.105);
+\foreach \x/\y/\t in {.55/1.93/z,3.05/1.60/{z+h/2},5.55/.28/{z+h}}{
+ \fill[sea] (\x,\y) circle (2.1pt);
+ \node[below] at (\x,-.04) {\(\t\)};}
+\node[rust,above] at (3.05,1.7) {middle reading};
+\begin{scope}[xshift=7.9cm]
+\draw[gray,->] (0,0)--(6.12,0) node[right] {\(v\)};
+\draw[gray,->] (0,0)--(0,2.2) node[left] {\(Y_z\)};
+\draw[rust,very thick] (0,0)--(.95,1.5)--(1.9,0)--(2.85,1.5)--(3.8,0)--(4.75,1.5)--(5.7,0);
+\draw[gray,dashed] (0,1.5)--(.95,1.5);
+\node[left] at (0,1.5) {\(c\)};
+\foreach \x/\t in {0/0,.95/{1/2},1.9/1,3.8/2,5.7/3} \node[below] at (\x,-.04) {\(\t\)};
+\end{scope}
+\end{tikzpicture}
+\caption{Subtract the chord on log axes and divide the vertical difference by a known weight. Varying the third point with the chord fixed traces a function. On the right is one possible limiting function. The same question works for every input. In the specified interval, do uncountably many heights \(c\) give recurring waves?}\label{fig}
+\end{figure}
+
+On one computable curve the question in Figure~\ref{fig} encodes every arithmetical decision. Only the interval changes. A specified wave poses a simpler recurrence question. Both tests ask which shapes recur arbitrarily far along the scan. Keeping the order of the readings gives another way to recover information, even with a known centre and a single limiting power.
+
+We call these curves \emph{pressure-type} because convexity and tangent subtraction are natural for pressures. Theorems A--C concern functions. Theorem~D concerns ordered histories. Theorems E and F concern actual spin correlations on graphs. None uses the lattice hypotheses of Theorem~G. We do not prove that a lattice material has any of the prescribed profiles.
+
+\paragraph{The two measurements.}
+Let \(\mathcal P\) be convex on an interval and differentiable at an interior point \(c_*\). Put
+\[
+ F(x)=\mathcal P(c_*+x)-\mathcal P(c_*)-x\mathcal P'(c_*),\qquad
+ P_z(y)=\frac{F(2^{-z}y)}{F(2^{-z})}.
+\]
+We assume \(F(x)>0\) for \(0<x\le x_0\), with \(x_0>0\) rational. An ordinary profile is a subsequential limit of \(P_z\) as real \(z\to\infty\), locally uniformly for \(y>0\). Scaling logs have base two and thermodynamic logs are natural. For the finer measurement put \(L(z)=\log_2 F(2^{-z})\), \(h=z^{1/3}\), \(w=z^\gamma\), with \(\gamma=0\) or \(1/6\), and take all locally uniform limits on the line of
+\begin{equation}\label{eq1}
+ Y_z(v)=\frac{L(z+hv)-L(z)-v[L(z+h)-L(z)]}{w}.
+\end{equation}
+This needs no estimate of \(q\). With the growing weight even bounded additive errors in the logarithms disappear on each compact window.
+
+\clearpage
+\paragraph{Allowed shapes.}
+Fix rational \(1<a<b\). Write \(X_{a,b}\) for the positive convex functions \(P\) with \(P(1)=1\) and
+\(\lambda^a\le P(\lambda y)/P(y)\le\lambda^b\) for \(\lambda\ge1\), \(y>0\). Corners are allowed. The flow is \(T_sP(y)=P(2^{-s}y)/P(2^{-s})\). For corrections take the space \(B\) of functions on \(\R\) with \(u(0)=0\) and \(|u(v)-u(v')|\le\min(1,|v-v'|)\). Put
+\[
+ S_su(v)=u(s+v)-u(s),\qquad Ju(v)=u(v)-vu(1).
+\]
+On \(JB\) translate and again subtract the line through the values at 0 and 1. This intertwines \(J\) and \(S_s\). The map \(J\) is injective since a bounded linear function vanishes. All three spaces are compact by equicontinuity, closedness and diagonal extraction, using log coordinates for \(X_{a,b}\).
+
+A set \(K\) is \emph{admissible} in its space if
+\begin{enumerate}[label=(\roman*)]
+\item it is nonempty and compact,
+\item it is invariant under the flow at every real time, positive or negative,
+\item it is internally chain transitive for time one. For every \(\epsilon>0\) any two points can be joined in \(K\) by a positive number of steps, each within \(\epsilon\) of the time-one image of the preceding point, even for equal endpoints,
+\item its complement is a union of basic open balls enumerable with the halting oracle \(0'\).
+\end{enumerate}
+The last condition bounds the information needed to rule out a proposed shape. By a \emph{computable scan} we mean that \(c_*\), \(\mathcal P(c_*)\) and \(\mathcal P'(c_*)\) are computable reals and we have uniform computable approximations to \(\mathcal P(c_*+x)\) on compact rational intervals in a given range \(0<x\le x_0\). Equivalently for our measurements one can supply the already centred \(F\) there, taking the origin and zero tangent. In either presentation one algorithm approximates the entire excess on each such interval to any requested accuracy. Strict positivity gives a computable lower bound on each compact interval by search. We can therefore compute the ratios and logarithms. A sequence of guesses for the centre without error bounds would not justify this step. A real is \emph{limit computable} if it is the limit of a computable sequence of rationals with no convergence rate required. All converses about functions assume relative compactness of the observations and that their limits lie in the indicated space.
+
+For the first measurement even a discrete set of spacings in a variational formula suffices.
+\begin{mainthm}[Ordinary profiles of a convex curve]\label{ordinary}
+For computable scans the full sets of ordinary profiles in \(X_{a,b}\) are exactly the admissible sets. Every such set occurs for
+\begin{equation}\label{eq2}
+ F(x)=\mathcal D f(x)=\sup_{d>0}\frac{x-f(d)}d .
+\end{equation}
+One may use only integer or even-integer spacings. The possible sets of \(q\) for which \(y^q\) occurs are exactly the closed subsets of \([a,b]\) satisfying \textup{(iv)}, including the empty set.
+\end{mainthm}
+
+Even a unique power profile leaves independent freedom in the second measurement.
+\begin{mainthm}[Corrections to a power]\label{corrections}
+For either weight, any limit-computable \(q\in(a,b)\) and any admissible \(K\subset B\), a single response \eqref{eq2} satisfies
+\begin{equation}\label{eq3}
+ \lim_{x\downarrow0}\frac{F(\lambda x)}{F(x)}=\lambda^q\quad(\lambda>0),
+ \qquad \{\text{limits of }Y_z\}=JK .
+\end{equation}
+Conversely, if the ordinary power exists for a computable scan and the correction limits lie in \(JB\), then \(q\) is limit computable and their inverse image under \(J\) is admissible.
+\end{mainthm}
+
+\paragraph{Scope.}
+The interior restriction is sufficient for the construction in Theorem~B. The correction measurement alone vanishes for \(x^a\) and even for \(x^{b+1}\). Only an ordinary profile restriction puts \(q\) in the specified interval. Ordinary powers alone realize both endpoints. The system prescribed in the corrections is any admissible subsystem of the indicated translation flow. For example, \(B\) has only one fixed point, since a bounded additive function vanishes. In both constructions \(f(1)=1\), \(f\) is continuous, and its negative log slopes lie in \([1/(b-1),1/(a-1)]\). At integer \(d\) we compute \(\log f(d)\) to error \(o(1)\) in time polynomial in the bit length of \(d\).
+
+\paragraph{Why a spacing realizes a curve.}
+In the variational formula a notional layer earns \(x\), pays \(f(d)\) for the distance to its neighbour and occupies length \(d\). Optimizing the return per unit length gives \eqref{eq2}. Work backwards from a desired shape. A supporting line of slope \(1/d\) tells us the price at \(d\). As the scale changes we must join prices obtained from successive shapes. The size of the step in log spacing depends on the shape itself. In the second construction we vary the inverse price slowly enough to preserve the leading power and quickly enough to move the middle reading in Figure~\ref{fig}. Neither construction needs to know which early numerical guesses will eventually be right.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.31\linewidth}>{\raggedright\arraybackslash}p{.65\linewidth}@{}}
+\toprule
+Setting & Conclusion and scope \\
+\midrule
+A--B. Computably centred curves & Admissible sets classify ordinary profiles. At an interior limit-computable power one can freely prescribe an admissible system of corrections. \\
+\addlinespace[4pt]
+C. One such curve & Recurrence on a list of waves is \(\Pi^0_2\)-complete. Uncountability in an interval is \(\Sigma^1_1\)-complete. With promised successive limits and separated answers, \(k\) limits give exactly \(\Delta^0_{k+1}\). \\
+\addlinespace[4pt]
+D. Ordered histories & For monotone local updates with extreme resets and convergence at the chosen bias, persistent distant covariance forces a separation of means on opposite sides. The clock case has extra positivity assumptions. \\
+\addlinespace[4pt]
+E--F. Root spin on a graph & Under the recurrence and effectiveness hypotheses of E the return powers are the limit-computable reals in \([1/2,1]\). F realizes the scale action on a planar comb, using inverse string uniqueness. \\
+\midrule
+G. Conditional lattice transfer & Profiles persist after retuning if the uniform estimates hold for the quantum scan, classical isotherm or ground pressure, including clock substitution for the last. \\
+\addlinespace[4pt]
+Section~\ref{noisy}. Conditional noisy history & One stationary bit carries the corrections if row transport, restart and split-cone estimates hold for the modified program. \\
+\bottomrule
+\end{tabular}
+\caption{What the observations determine. The two conditional transfers have separate hypotheses. Theorems A--F use neither transfer.}\label{landscape}
+\end{table}
+
+\paragraph{What finite observations can certify.}
+Suppose an effective procedure has uniformly computable finite-transcript probabilities. To certify a number it must stop and give an answer within the requested error with probability strictly above half at every precision. Silence counts as failure. Only computable numbers pass this test. Proposition~\ref{finite} adapts the argument of de Leeuw, Moore, Shannon and Shapiro (1956) \cite{dlmss}. With uniformly computable finite-age laws, almost sure revision to a common value gives exactly the limit-computable numbers. A question about all recurring waves can be harder than either task.
+
+\paragraph{Reading guide.}
+Section~\ref{proof} builds a curve from its limiting shapes and Section~\ref{tests} puts all three tests on one curve. Section~\ref{ordered} first locates an asymmetric bend from a short known bracket and coarse bounds on the two orders, then proves Theorem~D. Sections~\ref{spin} and~\ref{string} use two time lags of one spin. Section~\ref{lattice} proves a variational estimate and gives the conditional lattice theorem. Section~\ref{uses} distinguishes changes of observable from reductions of decision problems. Section~\ref{limits} studies certification and sample cost.
+
+\subsection{Relation to earlier work}
+\input{context}
